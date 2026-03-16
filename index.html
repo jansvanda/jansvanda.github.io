@@ -29,6 +29,12 @@
   <title>Jan Švanda Profile</title>
 
   <!-- Import CSS: Main Stylesheet -->
+  <style>
+    .project-image-bordered { border: 1px solid lightblue; border-radius: 5px; }
+    .text-center { text-align: center; }
+    .text-justify { text-align: justify; }
+    .icon-lg { font-size: 40px; }
+  </style>
   <link rel="stylesheet" href="./assets/css/main.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 </head>
@@ -72,7 +78,7 @@
         Finished Bachelor degree on the FH Campus University in Vienna in High Tech Manufacturing.<br>
         As a junior IT developer, I have experiences with coding website, mobile apps and automation scripting. I think
         of technology as a tool to make our lives easier.<br>
-        I made experience with managing production lines in bevarage commerce, project management and supply chain
+        I made experience with managing production lines in beverage commerce, project management and supply chain
         optimization.<br>
         My focus lies on business development of Czech companies expanding to German speaking countries (DACH - Germany,
         Austria, Switzerland).<br>
@@ -82,7 +88,7 @@
         I co-founded the <a href="https://podporujicesko.cz/">Podporuji Česko</a> project which focuses on local
         e-commerce shopping.<br>
         Also created <a href="https://play.google.com/store/apps/developer?id=Jan+%C5%A0vanda">Aplikace na Výjezdy
-          hasičů</a> (currently WIP) which has been used by at least 30.000 people nationwide.
+          hasičů</a> which has been used by at least 30.000 people nationwide.
       </p>
     </div>
 
@@ -143,19 +149,18 @@
 
     <!-- User Project #0 -->
     <div class="user-projects">
-      <div class="images-right" style="  border-style: solid;
-        border-color: lightblue; border-radius: 5px; border-width: 1px;">
-        <img alt="[App-CZ/SK] Podporuji Česko" src="./assets/img/podporujicesko1.png" />
+      <div class="images-right project-image-bordered">
+        <img alt="[App] Podporuji Česko" src="./assets/img/podporujicesko1.png" />
       </div>
-      <div class="contents" style="text-align: center;">
-        <h3>[App-CZ/SK] <a href="https://podporujicesko.cz/">Podporuji Česko</a></h3>
-        <div style="font-size: 40px;">
+      <div class="contents text-center">
+        <h3>[App] <a href="https://podporujicesko.cz/">Podporuji Česko</a></h3>
+        <div class="icon-lg">
           <i class="devicon-flutter-plain"></i>
           <i class="devicon-android-plain"></i>
           <i class="devicon-apple-original"></i>
           <i class="devicon-wordpress-plain"></i>
         </div>
-        <p style="text-align: justify;">
+        <p class="text-justify">
           Built in Flutter, supports both Android and iOS. An App in Czechia and Slovakia to
           help people find local companies and products and visit their shops in 3 clicks.
           It is intended for small to medium businesses, which mostly cannot afford Facebook/Google ads and seek for
@@ -168,20 +173,19 @@
 
     <!-- User Project #0 -->
     <div class="user-projects">
-      <div class="images-left" style="  border-style: solid;
-        border-color: lightblue; border-radius: 5px; border-width: 1px;">
+      <div class="images-left project-image-bordered">
         <img alt="Aplikace Výjezdy hasičů HZS JMK, PAR, MSK, SČK, Vysočina" src="./assets/img/vyjedzdy.png" />
       </div>
-      <div class="contents-right" style="text-align: center;">
+      <div class="contents-right text-center">
         <h3>[App] Výjezdy hasičů HZS</h3>
-        <div style="font-size: 40px;">
+        <div class="icon-lg">
           <i class="devicon-flutter-plain"></i>
           <i class="devicon-dart-plain-wordmark"></i>
           <i class="devicon-android-plain"></i>
           <i class="devicon-firebase-plain-wordmark"></i>
 
         </div>
-        <p style="text-align: justify;">
+        <p class="text-justify">
           Coding with Google's Flutter framework is super easy.
           My apps are focused on fast notifications between my Python backend, Firestore Database and Push
           notifications.
@@ -199,14 +203,14 @@
       <div class="images-right">
         <img alt="Signal & WiFi Icons Theme" src="./assets/img/signalwifiicons.png" />
       </div>
-      <div class="contents" style="text-align: center;">
+      <div class="contents text-center">
         <h3>[Android mod] Signal & WiFi Icons</h3>
-        <div style="font-size: 40px;">
+        <div class="icon-lg">
           <i class="devicon-kotlin-plain-wordmark"></i>
           <i class="devicon-android-plain"></i>
           <i class="devicon-photoshop-plain"></i>
         </div>
-        <p style="text-align: justify;">
+        <p class="text-justify">
           A project which started in 2017 with the need to modify the visuals of the Android Marshmallow System.
           Right now, there are thousands active users.<br>
           Details Matter
@@ -219,16 +223,16 @@
     <!-- User Project #2 -->
     <div class="user-projects">
       <div class="images-left">
-        <img alt="[App/CZ] Výjezdy Hasičů" src="./assets/img/vyjezdyhasicu.png" />
+        <img alt="[App] Výjezdy Hasičů" src="./assets/img/vyjezdyhasicu.png" />
       </div>
-      <div class="contents-right" style="text-align: center;">
-        <h3>[App/CZ] Výjezdy Hasičů</h3>
-        <div style="font-size: 40px;">
+      <div class="contents-right text-center">
+        <h3>[App] Výjezdy Hasičů</h3>
+        <div class="icon-lg">
           <i class="devicon-java-plain-wordmark"></i>
           <i class="devicon-android-plain"></i>
           <i class="devicon-python-plain"></i>
         </div>
-        <p style="text-align: justify;">
+        <p class="text-justify">
           An application for Android devices which displays firebrigade departures.
           Specifically for "Pardubice" in Czech Republic. (Originally JMK)
           It has an backend on a RPI running a Python script which checks for updates 24/7.<br>
@@ -242,18 +246,18 @@
     <!-- User Project #3 -->
     <div class="user-projects">
       <div class="images-right">
-        <img alt="Accomodation Website" src="./assets/img/penzionslunnyvrch.jpg" />
+        <img alt="Accommodation Website" src="./assets/img/penzionslunnyvrch.jpg" />
       </div>
-      <div class="contents" style="text-align: center;">
-        <h3>Accomodation Website</h3>
-        <div style="font-size: 40px;">
+      <div class="contents text-center">
+        <h3>Accommodation Website</h3>
+        <div class="icon-lg">
           <i class="devicon-php-plain"></i>
           <i class="devicon-html5-plain"></i>
         </div>
-        <p style="text-align: justify;">
-          This is a website created for a family accomodation "Penzion Slunný vrch".
+        <p class="text-justify">
+          This is a website created for a family accommodation "Penzion Slunný vrch".
           It is based on PHP Nette and contains some cool animations and features.<br>
-          If you plan to go to Czech Republic, you might want to it!
+          If you plan to go to Czech Republic, you might want to visit it!
         </p>
         <a class="project-link" target="_blank" href="https://www.penzionslunnyvrch.cz">
           Ubytování Dolní Dunajovice
@@ -266,13 +270,13 @@
       <div class="images-left">
         <img alt="Hair Salon Website" src="./assets/img/atelier.jpg" />
       </div>
-      <div class="contents-right" style="text-align: center;">
+      <div class="contents-right text-center">
         <h3>Hair Salon Website</h3>
         <div>
           <i class="devicon-html5-plain"></i>
           <i class="devicon-css3-plain"></i>
         </div>
-        <p style="text-align: justify;">
+        <p class="text-justify">
           A website for a local hairdresser.
           Coded via HTML5 only, not using any slow WP core. With attention to every
           small detail, which sometimes isn't possible in WordPress or other editors.
@@ -292,98 +296,98 @@
             <tr>
               <th>Country</th>
               <th>Purpose</th>
-              <th>Clients / Contractors</th>
+              <th>Work experience</th>
             </tr>
           </thead>
           <tbody>
             <!-- Original -->
             <tr>
-              <td><img src="https://flagcdn.com/w40/cz.png" class="flag-icon" /> Czech Republic</td>
+              <td><img src="https://flagcdn.com/w40/cz.png" class="flag-icon" alt="Czech Republic Flag" /> Czech Republic</td>
               <td><span class="tag">Home</span> <span class="tag">Business</span></td>
               <td><label class="checkbox-container"><input type="checkbox" checked disabled><span
                     class="checkmark"></span></label></td>
             </tr>
             <tr>
-              <td><img src="https://flagcdn.com/w40/at.png" class="flag-icon" /> Austria</td>
+              <td><img src="https://flagcdn.com/w40/at.png" class="flag-icon" alt="Austria Flag" /> Austria</td>
               <td><span class="tag">Study</span><span class="tag">Work</span><span class="tag">Internship</span></td>
               <td><label class="checkbox-container"><input type="checkbox" checked disabled><span
                     class="checkmark"></span></label></td>
             </tr>
             <tr>
-              <td><img src="https://flagcdn.com/w40/de.png" class="flag-icon" /> Germany</td>
+              <td><img src="https://flagcdn.com/w40/de.png" class="flag-icon" alt="Germany Flag" /> Germany</td>
               <td><span class="tag">Work</span> <span class="tag">Business</span></td>
               <td><label class="checkbox-container"><input type="checkbox" checked disabled><span
                     class="checkmark"></span></label></td>
             </tr>
             <tr>
-              <td><img src="https://flagcdn.com/w40/be.png" class="flag-icon" /> Belgium</td>
+              <td><img src="https://flagcdn.com/w40/be.png" class="flag-icon" alt="Belgium Flag" /> Belgium</td>
               <td><span class="tag">Work</span></td>
               <td><label class="checkbox-container"><input type="checkbox" checked disabled><span
                     class="checkmark"></span></label></td>
             </tr>
             <tr>
-              <td><img src="https://flagcdn.com/w40/ru.png" class="flag-icon" /> Russia</td>
+              <td><img src="https://flagcdn.com/w40/ru.png" class="flag-icon" alt="Russia Flag" /> Russia</td>
               <td><span class="tag">Travel</span> <span class="tag">Study</span></td>
               <td><label class="checkbox-container"><input type="checkbox" disabled><span
                     class="checkmark"></span></label></td>
             </tr>
             <tr>
-              <td><img src="https://flagcdn.com/w40/us.png" class="flag-icon" /> USA</td>
+              <td><img src="https://flagcdn.com/w40/us.png" class="flag-icon" alt="USA Flag" /> USA</td>
               <td><span class="tag">Travel</span></td>
               <td><label class="checkbox-container"><input type="checkbox" disabled><span
                     class="checkmark"></span></label></td>
             </tr>
             <tr>
-              <td><img src="https://flagcdn.com/w40/es.png" class="flag-icon" /> Spain</td>
+              <td><img src="https://flagcdn.com/w40/es.png" class="flag-icon" alt="Spain Flag" /> Spain</td>
               <td><span class="tag">Travel</span></td>
               <td><label class="checkbox-container"><input type="checkbox" disabled><span
                     class="checkmark"></span></label></td>
             </tr>
             <tr>
-              <td><img src="https://flagcdn.com/w40/pt.png" class="flag-icon" /> Portugal</td>
+              <td><img src="https://flagcdn.com/w40/pt.png" class="flag-icon" alt="Portugal Flag" /> Portugal</td>
               <td><span class="tag">Travel</span></td>
               <td><label class="checkbox-container"><input type="checkbox" disabled><span
                     class="checkmark"></span></label></td>
             </tr>
             <tr>
-              <td><img src="https://flagcdn.com/w40/hr.png" class="flag-icon" /> Croatia</td>
+              <td><img src="https://flagcdn.com/w40/hr.png" class="flag-icon" alt="Croatia Flag" /> Croatia</td>
               <td><span class="tag">Travel</span></td>
               <td><label class="checkbox-container"><input type="checkbox" disabled><span
                     class="checkmark"></span></label></td>
             </tr>
             <tr>
-              <td><img src="https://flagcdn.com/w40/it.png" class="flag-icon" /> Italy</td>
+              <td><img src="https://flagcdn.com/w40/it.png" class="flag-icon" alt="Italy Flag" /> Italy</td>
               <td><span class="tag">Travel</span></td>
               <td><label class="checkbox-container"><input type="checkbox" disabled><span
                     class="checkmark"></span></label></td>
             </tr>
             <tr>
-              <td><img src="https://flagcdn.com/w40/gr.png" class="flag-icon" /> Greece</td>
+              <td><img src="https://flagcdn.com/w40/gr.png" class="flag-icon" alt="Greece Flag" /> Greece</td>
               <td><span class="tag">Travel</span></td>
               <td><label class="checkbox-container"><input type="checkbox" disabled><span
                     class="checkmark"></span></label></td>
             </tr>
             <tr>
-              <td><img src="https://flagcdn.com/w40/se.png" class="flag-icon" /> Sweden</td>
+              <td><img src="https://flagcdn.com/w40/se.png" class="flag-icon" alt="Sweden Flag" /> Sweden</td>
               <td><span class="tag">Travel</span></td>
               <td><label class="checkbox-container"><input type="checkbox" disabled><span
                     class="checkmark"></span></label></td>
             </tr>
             <tr>
-              <td><img src="https://flagcdn.com/w40/eg.png" class="flag-icon" /> Egypt</td>
+              <td><img src="https://flagcdn.com/w40/eg.png" class="flag-icon" alt="Egypt Flag" /> Egypt</td>
               <td><span class="tag">Travel</span></td>
               <td><label class="checkbox-container"><input type="checkbox" disabled><span
                     class="checkmark"></span></label></td>
             </tr>
             <tr>
-              <td><img src="https://flagcdn.com/w40/mt.png" class="flag-icon" /> Malta</td>
+              <td><img src="https://flagcdn.com/w40/mt.png" class="flag-icon" alt="Malta Flag" /> Malta</td>
               <td><span class="tag">Travel</span></td>
               <td><label class="checkbox-container"><input type="checkbox" disabled><span
                     class="checkmark"></span></label></td>
             </tr>
 
             <tr>
-              <td><img src="https://flagcdn.com/w40/sk.png" class="flag-icon" /> Slovakia</td>
+              <td><img src="https://flagcdn.com/w40/sk.png" class="flag-icon" alt="Slovakia Flag" /> Slovakia</td>
               <td><span class="tag">Travel</span></td>
               <td><label class="checkbox-container"><input type="checkbox" disabled><span
                     class="checkmark"></span></label></td>
@@ -394,7 +398,7 @@
     </div>
   </section>
 
-  <section id="travel-experience">
+  <section id="blog">
     <div class="user-details">
       <h1>Blog? wip</h1>
       <p>
@@ -414,8 +418,6 @@
   <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
   <!-- Import JS: Sweet Scroll -->
   <script src="./assets/js/sweet-scroll.min.js"></script>
-  <!-- Import JS: Google Analytics -->
-  <script src="./assets/js/google-analytics.js"></script>
   <!-- Import JS: Main Script -->
   <script src="./assets/js/main.js"></script>
 </body>
