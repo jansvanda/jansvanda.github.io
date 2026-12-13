@@ -9,8 +9,14 @@ pagination:
   per_page: 9
   path: "/journal/"
 ---
-<section class="sec" style="padding-top:0">
-  <div class="wrap">
+<section class="page-shell">
+  <header class="page-head wrap">
+    <span class="eyebrow">{{ page.eyebrow }}</span>
+    <h1>{{ page.title }}</h1>
+    <p class="lede">{{ page.lede }}</p>
+  </header>
+
+  <div class="wrap page-body">
     {% for post in paginator.posts %}
     <a class="jrow reveal" href="{{ post.url | relative_url }}">
       <span class="date">{{ post.date | date: "%d.%m.%Y" }}</span>
