@@ -8,18 +8,20 @@ backend:
   name: github
   repo: jansvanda/jansvanda.github.io
   branch: master
+  # Bez vlastniho OAuth serveru funguje jen prihlaseni tokenem - schovame nefunkcni tlacitko.
+  auth_methods: [token]
 
 site_url: https://jansvanda.github.io
 display_url: https://jansvanda.github.io
-logo_url: https://jansvanda.github.io/assets/img/brand/logo-mark-new.png
+logo:
+  src: https://jansvanda.github.io/assets/img/brand/logo-mark-new.png
+  show_in_header: true
 
 # Jedno kliknutí = commit na master = rovnou živě na webu.
 publish_mode: simple
 
 media_folder: assets/img/uploads
 public_folder: /assets/img/uploads
-media_library:
-  max_file_size: 12000000
 
 collections:
   # ── Journal (deníky z cesty) ────────────────────────────
