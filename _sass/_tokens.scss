@@ -6,7 +6,7 @@
   --card-2:    #17171b;
   --fg:        #f3f1ec;
   --fg-soft:   #d7d4cd;
-  --muted:     #8b8b93;
+  --muted:     #a5a3aa;
   --line:      #232327;
   --line-2:    #33333a;
   --accent:    #ff4b1f;
@@ -30,7 +30,7 @@
   --card-2:    #f7f2e8;
   --fg:        #141312;
   --fg-soft:   #3b3833;
-  --muted:     #726c62;
+  --muted:     #5f5a51;
   --line:      #e3dccd;
   --line-2:    #cec5b2;
   --accent:    #d33a12;
@@ -59,8 +59,8 @@ $mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
 @mixin mono {
   font-family: $mono;
-  font-size: .7rem;
-  letter-spacing: .2em;
+  font-size: .74rem;
+  letter-spacing: .16em;
   text-transform: uppercase;
 }
 

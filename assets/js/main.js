@@ -303,31 +303,8 @@
     });
   });
 
-  /* ── 6. Cursor + magnetic buttons ─────────────────────── */
-  if (finePointer) {
-    var cursor = doc.getElementById("cursor");
-    if (cursor) {
-      var cx = 0, cy = 0, tx = 0, ty = 0, cTicking = false;
-      window.addEventListener("mousemove", function (e) {
-        tx = e.clientX; ty = e.clientY;
-        cursor.classList.add("is-active");
-        if (!cTicking) { cTicking = true; requestAnimationFrame(loopCursor); }
-      }, { passive: true });
-      function loopCursor() {
-        cTicking = false;
-        cx = lerp(cx, tx, 0.22); cy = lerp(cy, ty, 0.22);
-        cursor.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
-        if (Math.abs(cx - tx) > 0.4 || Math.abs(cy - ty) > 0.4) {
-          cTicking = true; requestAnimationFrame(loopCursor);
-        }
-      }
-      doc.addEventListener("mouseover", function (e) {
-        var t = e.target.closest && e.target.closest("a, button, .jr-card, .project, .thought");
-        cursor.classList.toggle("is-hover", !!t);
-      });
-    }
-
-    if (!reduced) {
+  /* ── 6. Magnetic buttons ─────────────────────────────── */
+  if (finePointer && !reduced) {
       $$(".btn, .nav-cta, .project-link").forEach(function (btn) {
         btn.addEventListener("mousemove", function (e) {
           var r = btn.getBoundingClientRect();
@@ -347,7 +324,6 @@
         });
         card.addEventListener("mouseleave", function () { card.style.transform = ""; });
       });
-    }
   }
 
   /* ── 7. Mobile menu + misc ────────────────────────────── */
