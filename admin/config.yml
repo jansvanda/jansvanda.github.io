@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Sveltia CMS — správa journalu, myšlenek a výprav přímo v tomhle repozitáři.
+# Každý uložený záznam je commit do jansvanda/jansvanda.github.io → GitHub Pages postaví web.
+# Přihlášení: tlačítko "Sign in with token" na přihlašovací obrazovce (osobní token, nikdy se nezapisuje do repa).
+
+backend:
+  name: github
+  repo: jansvanda/jansvanda.github.io
+  branch: master
+
+site_url: https://jansvanda.github.io
+display_url: https://jansvanda.github.io
+logo_url: https://jansvanda.github.io/assets/img/brand/logo-mark-new.png
+
+# Jedno kliknutí = commit na master = rovnou živě na webu.
+publish_mode: simple
+
+media_folder: assets/img/uploads
+public_folder: /assets/img/uploads
+media_library:
+  max_file_size: 12000000
+
+collections:
+  # ── Journal (deníky z cesty) ────────────────────────────
+  - name: posts
+    label: Journal
+    label_singular: Journal post
+    description: "Poznámky z cesty a z dílny — psané česky, jak to bylo."
+    folder: _posts
+    create: true
+    extension: md
+    # Název souboru musí být ROK-MĚSÍC-DEN-názov.md, jinak Jekyll příspěvek přeskočí.
+    slug: "{{date | date('YYYY-MM-DD')}}-{{slug}}"
+    preview_path: "journal/"
+    fields:
+      - { name: layout, label: Layout, widget: hidden, default: post }
+      - { name: title, label: "Název", widget: string }
+      - { name: date, label: "Datum", widget: datetime, default: "{{now}}", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
+      - name: trip
+        label: Výprava
+        widget: select
+        default: ""
+        options:
+          - { label: "— žádná —", value: "" }
+          - { label: "USA 2025", value: usa-2025 }
+          - { label: "Madeira 2025", value: madeira-2025 }
+          - { label: "Madeira 2026", value: madeira-2026 }
+          - { label: "Vietnam 2026", value: vietnam-2026 }
+      - { name: categories, label: "Kategorie", widget: select, multiple: true, default: [Travel], options: [Travel, Lifestyle, Road trip, Notes] }
+      - { name: tags, label: "Tagy", widget: list, required: false, default: [] }
+      - name: cover
+        label: "Úvodní fotka"
+        widget: image
+        required: false
+        default: "/assets/img/journeys/usa-2025.jpg"
+        hint: "Nahraj novou fotku, nebo napiš cestu k existující, např. /assets/img/journeys/usa-2025.jpg"
+      - { name: standfirst, label: "Standfirst", widget: text, required: false }
+      - name: redirect_from
+        label: "Přesměrování (staré /blog/ URL)"
+        widget: list
+        required: false
+        default: []
+      - { name: lang, label: Jazyk, widget: hidden, default: cs }
+      - { name: body, label: "Text", widget: markdown }
+
+  # ── Thoughts (myšlenky, citáty, postery) ───────────────
+  - name: notes
+    label: Thoughts
+    label_singular: Note
+    description: "Myšlenky, citáty a postery — krátké zápisy."
+    folder: _notes
+    create: true
+    extension: md
+    slug: "{{date | date('YYYY-MM-DD')}}-{{slug}}"
+    preview_path: "thoughts/{{slug}}"
+    fields:
+      - { name: layout, label: Layout, widget: hidden, default: note }
+      - { name: title, label: "Název", widget: string }
+      - { name: date, label: "Datum", widget: datetime, default: "{{now}}", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
+      - name: kind
+        label: Styl
+        widget: select
+        default: motto
+        options:
+          - { label: "Motto", value: motto }
+          - { label: "Poster (tmavý)", value: poster }
+          - { label: "Papír (krémový)", value: paper }
+          - { label: "Citace", value: quote }
+      - { name: attribution, label: "Autor / zdroj", widget: string, required: false }
+      - { name: image, label: "Obrázek", widget: image, required: false }
+      - { name: tags, label: "Tagy", widget: list, required: false, default: [] }
+      - { name: body, label: "Text", widget: markdown }
+
+  # ── Journeys (výpravy) ─────────────────────────────────
+  - name: journeys
+    label: Journeys
+    label_singular: Journey
+    description: "Cesty — portfolio, deník a fotografie u každé výpravy."
+    folder: _journeys
+    create: true
+    extension: md
+    slug: "{{slug}}"
+    preview_path: "journeys/{{slug}}"
+    fields:
+      - { name: layout, label: Layout, widget: hidden, default: journey }
+      - { name: title, label: "Název", widget: string }
+      - { name: place, label: "Místo", widget: string }
+      - { name: year, label: "Rok", widget: number, value_type: int, default: 2026 }
+      - name: order
+        label: "Pořadí"
+        widget: number
+        value_type: int
+        default: 5
+        hint: "Výpravy se řadí od nejnovější — vyšší číslo = výše v seznamu."
+      - { name: status, label: "Stav", widget: select, default: planned, options: [published, planned] }
+      - { name: flag, label: "Vlajka", widget: string, required: false, default: cz, hint: "Dvouznakový kód, např. us, pt, vn" }
+      - { name: summary, label: "Krátký popis", widget: text }
+      - { name: tags, label: "Tagy", widget: list, required: false, default: [] }
+      - { name: cover, label: "Úvodní fotka", widget: image, required: false }
+      - { name: body, label: "Text", widget: markdown }

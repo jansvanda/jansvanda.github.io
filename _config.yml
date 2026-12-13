@@ -66,8 +66,6 @@ defaults:
       layout: post
       author: "Jan Švanda"
       lang: cs
-      trip: usa-2025
-      cover: "/assets/img/journeys/usa-2025.jpg"
   - scope:
       path: ""
       type: notes
