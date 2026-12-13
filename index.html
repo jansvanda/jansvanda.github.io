@@ -1,425 +1,408 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2GWPLSTC89"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-2GWPLSTC89');
-  </script>
-  <!-- Metadata of the Webpage -->
-  <!-- Character-set Metadata -->
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <!-- Viewport Metadata -->
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Description Metadata-->
-  <meta name="description" content="About Jan Švanda, projects & services. DACH market focus." />
-  <!-- Author Metadata -->
-  <meta name="author" content="Jan Švanda" />
-  <!-- Keyword Metadata -->
-  <meta name="keywords" content="Jan Švanda, Jan Svanda, Podporuji Česko, Výjezdy haičů aplikace" />
-  <!-- Webpage Logo -->
-  <link rel="shortcut icon" href="./assets/img/favicon.ico" />
-  <!-- Webpage Title -->
-  <title>Jan Švanda Profile</title>
-
-  <!-- Import CSS: Main Stylesheet -->
-  <style>
-    .project-image-bordered { border: 1px solid lightblue; border-radius: 5px; }
-    .text-center { text-align: center; }
-    .text-justify { text-align: justify; }
-    .icon-lg { font-size: 40px; }
-  </style>
-  <link rel="stylesheet" href="./assets/css/main.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-</head>
-
-<body>
-  <div id="particles-js">
-    <div class="header">
-      <h1>
-        <span class="site-title">JAN ŠVANDA</span>
-        <span class="site-description">e-commerce • development • founder</span>
-      </h1>
-      <div class="header-icons">
-        <a aria-label="My LinkedIn Profile" target="_blank" href="https://www.linkedin.com/in/jan-svanda/">
-          <i class="icon fa fa-linkedin" aria-hidden="true"></i>
-        </a>
-        <a aria-label="My Github Profile" target="_blank" href="https://github.com/jansvanda">
-          <i class="icon fa fa-github-alt" aria-hidden="true"></i>
-        </a>
-        <a aria-label="Send Email" href="mailto:svandasek@seznam.cz" target="_blank"><i
-            class="icon fa fa-envelope"></i></a>
-      </div>
-      <div class="header-links">
-        <a class="link" href="#about" data-scroll>About Me</a>
-        <a class="link" href="#projects" data-scroll>Projects</a>
-      </div>
+---
+layout: default
+title: "Jan Švanda"
+permalink: /
+description: "Freelancer and digital founder from Brno — e-commerce, development, founder. Travel journal and notes from the road."
+---
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-in">
+    <div class="hero-top">
+      <span class="est-badge"><span class="est-dot"></span> EST. <b>2015</b></span>
+      <span class="eyebrow">Brno, Czechia — working worldwide</span>
     </div>
-    <a class="down" href="#about" data-scroll>
-      <i class="icon fa fa-chevron-down" aria-hidden="true"></i>
-    </a>
+
+    <h1 class="hero-name">
+      <span class="ln"><span data-split>JAN</span></span>
+      <span class="ln"><span class="accent" data-split>SVANDA</span></span>
+    </h1>
+
+    <div class="hero-tagline">
+      <b>E-commerce</b><span>/</span><b>Development</b><span>/</span><b>Founder</b><span>/</span><b>Travel</b>
+    </div>
+
+    <p class="lede" style="margin-top:22px">
+      Freelancer and digital founder from Brno. I build e-commerce and logistics software for the
+      DACH market, ship mobile apps used by tens of thousands of people — and keep a photo journal
+      of everywhere I have been.
+    </p>
+
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#journeys">See the journeys</a>
+      <a class="btn" href="#work">Work &amp; projects</a>
+    </div>
+
+    <div class="hero-foot">
+      <p>Currently supporting the logistics company EasyCargo, co-founding Podporuji Česko and
+      writing about the road in between.</p>
+      <span class="scroll-cue"><i>↓</i> Scroll</span>
+    </div>
   </div>
 
-  <!-- About Section -->
-  <section id="about">
-    <!-- User Introduction-->
-    <div class="user-details">
-      <h1>Introduction</h1>
-      <img src="./assets/img/jan-svanda-portfolio.png" alt="Jan Svanda profile" width="20%" />
-      <p>
-        Freelancer and digital founder from Brno (CZE, South Moravia) with a passion for exciting projects in
-        e-commerce.<br>
-        Finished Bachelor degree on the FH Campus University in Vienna in High Tech Manufacturing.<br>
-        As a junior IT developer, I have experiences with coding website, mobile apps and automation scripting. I think
-        of technology as a tool to make our lives easier.<br>
-        I made experience with managing production lines in beverage commerce, project management and supply chain
-        optimization.<br>
-        My focus lies on business development of Czech companies expanding to German speaking countries (DACH - Germany,
-        Austria, Switzerland).<br>
-        Currently supporting the logistics company <a href="https://easycargo3d.com/de/">EasyCargo</a>. Back in the days
-        it was <a href="https://superthesis.de/">SuperThesis.de</a>, <a href="https://holzworx.de/">Holzworx.de</a>, and
-        <a href="https://123-transporter.at/">123-Transporter.at</a>.<br>
-        I co-founded the <a href="https://podporujicesko.cz/">Podporuji Česko</a> project which focuses on local
-        e-commerce shopping.<br>
-        Also created <a href="https://play.google.com/store/apps/developer?id=Jan+%C5%A0vanda">Aplikace na Výjezdy
-          hasičů</a> which has been used by at least 30.000 people nationwide.
-      </p>
+  <div class="hero-plate" aria-hidden="true">
+    <img src="{{ '/assets/img/brand/logo-lockup-crop.png' | relative_url }}" alt="" />
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Freelancer</span><span>Digital founder</span><span>Flutter</span><span>Python</span>
+    <span>E-commerce</span><span>DACH market</span><span>Logistics</span><span>Travel writer</span>
+    <span>Freelancer</span><span>Digital founder</span><span>Flutter</span><span>Python</span>
+    <span>E-commerce</span><span>DACH market</span><span>Logistics</span><span>Travel writer</span>
+  </div>
+</div>
+
+<!-- ── About ─────────────────────────────────────────── -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">01</span>
+      <h2 class="display">Introduction</h2>
+      <span class="eyebrow" style="margin-left:auto">Who is behind the logo</span>
     </div>
 
-    <!-- User Specifics -->
-    <div class="user">
-      <!-- Technology Stack #1: Languages -->
-      <div class="tech">
-        <h2>IT Technology knowledge</h2>
-        <i class="devicon-flutter-plain"></i>
-        <i class="devicon-python-plain"></i>
-        <i class="devicon-html5-plain-wordmark"></i>
-        <i class="devicon-mysql-plain-wordmark"></i>
-      </div>
-
-      <!-- Technology Stack #2: Front-End
-        <div class="tech">
-          <h2>Front-End</h2>
-          <i class="devicon-react-original"></i>
-          <i class="devicon-bootstrap-plain"></i>
-          <i class="devicon-html5-plain-wordmark"></i>
-          <i class="devicon-css3-plain-wordmark"></i>
-          <p>
-            My preferred technologies for front-end web development and
-            component design.
-          </p>
-        </div> -->
-
-      <!-- Technology Stack #3: Back-End
-        <div class="tech">
-          <h2>Back-End</h2>
-          <i class="devicon-nodejs-plain"></i>
-          <i class="devicon-express-original"></i>
-          <i class="devicon-mongodb-plain-wordmark"></i>
-          <i class="devicon-mysql-plain-wordmark"></i>
-          <p>
-            My preferred technologies for back-end web programming and database
-            architecture.
-          </p>
-        </div> -->
-
-      <!-- Technology Stack #4: Tools -->
-      <div class="tech">
-        <h2>Tools</h2>
-        <i class="devicon-github-original-wordmark"></i>
-        <i class="devicon-slack-plain-wordmark"></i>
-        <i class="devicon-visualstudio-plain"></i>
-        <i class="icon fa fa-github-alt"></i>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects">
-    <div class="user-details">
-      <h1>Featured Projects</h1>
-    </div>
-
-    <!-- User Project #0 -->
-    <div class="user-projects">
-      <div class="images-right project-image-bordered">
-        <img alt="[App] Podporuji Česko" src="./assets/img/podporujicesko1.png" />
-      </div>
-      <div class="contents text-center">
-        <h3>[App] <a href="https://podporujicesko.cz/">Podporuji Česko</a></h3>
-        <div class="icon-lg">
-          <i class="devicon-flutter-plain"></i>
-          <i class="devicon-android-plain"></i>
-          <i class="devicon-apple-original"></i>
-          <i class="devicon-wordpress-plain"></i>
-        </div>
-        <p class="text-justify">
-          Built in Flutter, supports both Android and iOS. An App in Czechia and Slovakia to
-          help people find local companies and products and visit their shops in 3 clicks.
-          It is intended for small to medium businesses, which mostly cannot afford Facebook/Google ads and seek for
-          region-focused advertisement.
-          Supporting the local market and competing in a fair environment!
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          Junior IT developer, freelancer and digital founder from Brno (CZE, South Moravia) with a
+          passion for exciting projects in e-commerce. I finished my Bachelor degree in High Tech
+          Manufacturing at FH Campus University in Vienna, and I think of technology as a tool to
+          make our lives easier.
         </p>
-        <a class="project-link" target="_blank" href="https://podporujicesko.cz/">Website</a>
-      </div>
-    </div>
-
-    <!-- User Project #0 -->
-    <div class="user-projects">
-      <div class="images-left project-image-bordered">
-        <img alt="Aplikace Výjezdy hasičů HZS JMK, PAR, MSK, SČK, Vysočina" src="./assets/img/vyjedzdy.png" />
-      </div>
-      <div class="contents-right text-center">
-        <h3>[App] Výjezdy hasičů HZS</h3>
-        <div class="icon-lg">
-          <i class="devicon-flutter-plain"></i>
-          <i class="devicon-dart-plain-wordmark"></i>
-          <i class="devicon-android-plain"></i>
-          <i class="devicon-firebase-plain-wordmark"></i>
-
-        </div>
-        <p class="text-justify">
-          Coding with Google's Flutter framework is super easy.
-          My apps are focused on fast notifications between my Python backend, Firestore Database and Push
-          notifications.
-          You get realtime notifications of new Firebrigade departures. So whenever there is a fire in your region, you
-          get notified!<br>
-          Useful for firefighters 🧑‍🚒
+        <p>
+          I have experience with managing production lines in beverage commerce, project management
+          and supply chain optimisation. My focus lies on the business development of Czech
+          companies expanding into German speaking countries — DACH: Germany, Austria, Switzerland.
         </p>
-        <a class="project-link" target="_blank"
-          href="https://play.google.com/store/apps/details?id=com.svandasek.hzsjmk_vyjezdy">Google Play</a>
-      </div>
-    </div>
-
-    <!-- User Project #1 -->
-    <div class="user-projects">
-      <div class="images-right">
-        <img alt="Signal & WiFi Icons Theme" src="./assets/img/signalwifiicons.png" />
-      </div>
-      <div class="contents text-center">
-        <h3>[Android mod] Signal & WiFi Icons</h3>
-        <div class="icon-lg">
-          <i class="devicon-kotlin-plain-wordmark"></i>
-          <i class="devicon-android-plain"></i>
-          <i class="devicon-photoshop-plain"></i>
-        </div>
-        <p class="text-justify">
-          A project which started in 2017 with the need to modify the visuals of the Android Marshmallow System.
-          Right now, there are thousands active users.<br>
-          Details Matter
+        <p>
+          I co-founded <a href="https://podporujicesko.cz/" target="_blank" rel="noopener">Podporuji Česko</a>,
+          a project that focuses on local e-commerce shopping, and created
+          <a href="https://play.google.com/store/apps/developer?id=Jan+%C5%A0vanda" target="_blank" rel="noopener">Aplikace na Výjezdy hasičů</a>,
+          which has been used by at least 30,000 people nationwide.
         </p>
-        <a class="project-link" target="_blank"
-          href="https://play.google.com/store/apps/details?id=svandasek.theme.signalicons">Google Play</a>
       </div>
-    </div>
 
-    <!-- User Project #2 -->
-    <div class="user-projects">
-      <div class="images-left">
-        <img alt="[App] Výjezdy Hasičů" src="./assets/img/vyjezdyhasicu.png" />
-      </div>
-      <div class="contents-right text-center">
-        <h3>[App] Výjezdy Hasičů</h3>
-        <div class="icon-lg">
-          <i class="devicon-java-plain-wordmark"></i>
-          <i class="devicon-android-plain"></i>
-          <i class="devicon-python-plain"></i>
+      <aside class="about-card reveal">
+        <img src="{{ '/assets/img/jan-svanda-portfolio.png' | relative_url }}" alt="Jan Švanda" loading="lazy" />
+        <div class="who">
+          <h3>Jan Švanda</h3>
+          <p>Freelancer · Founder · Traveler</p>
         </div>
-        <p class="text-justify">
-          An application for Android devices which displays firebrigade departures.
-          Specifically for "Pardubice" in Czech Republic. (Originally JMK)
-          It has an backend on a RPI running a Python script which checks for updates 24/7.<br>
-          Written in Java and Android Studio.
-        </p>
-        <a class="project-link" target="_blank"
-          href="https://play.google.com/store/apps/details?id=com.svandasek.pardubickykraj.vyjezdy">Google Play</a>
-      </div>
+      </aside>
     </div>
 
-    <!-- User Project #3 -->
-    <div class="user-projects">
-      <div class="images-right">
-        <img alt="Accommodation Website" src="./assets/img/penzionslunnyvrch.jpg" />
-      </div>
-      <div class="contents text-center">
-        <h3>Accommodation Website</h3>
-        <div class="icon-lg">
-          <i class="devicon-php-plain"></i>
-          <i class="devicon-html5-plain"></i>
-        </div>
-        <p class="text-justify">
-          This is a website created for a family accommodation "Penzion Slunný vrch".
-          It is based on PHP Nette and contains some cool animations and features.<br>
-          If you plan to go to Czech Republic, you might want to visit it!
-        </p>
-        <a class="project-link" target="_blank" href="https://www.penzionslunnyvrch.cz">
-          Ubytování Dolní Dunajovice
-        </a>
-      </div>
+    <div class="stats">
+      <div class="stat"><div class="n"><span class="js-count" data-count="{{ site.posts.size | plus: 0 }}">0</span></div><span class="l">Journal entries</span></div>
+      <div class="stat"><div class="n"><span class="js-count" data-count="{{ site.journeys.size | plus: 0 }}">0</span></div><span class="l">Journeys</span></div>
+      <div class="stat"><div class="n">30<em>K+</em></div><span class="l">People reached</span></div>
+      <div class="stat"><div class="n">11</div><span class="l">Years since 2015</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Work experience ────────────────────────────────── -->
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">02</span>
+      <h2 class="display">Work experience</h2>
+      <span class="eyebrow" style="margin-left:auto">Since 2015</span>
     </div>
 
-    <!-- Use Project #4-->
-    <div class="user-projects">
-      <div class="images-left">
-        <img alt="Hair Salon Website" src="./assets/img/atelier.jpg" />
-      </div>
-      <div class="contents-right text-center">
-        <h3>Hair Salon Website</h3>
+    <div class="work-list">
+      <a class="work-item reveal" href="https://easycargo3d.com/de/" target="_blank" rel="noopener">
+        <span class="role">Current</span>
         <div>
-          <i class="devicon-html5-plain"></i>
-          <i class="devicon-css3-plain"></i>
+          <h3>EasyCargo</h3>
+          <p>Logistics software for the DACH market — the company I support today, across supply chain tooling and day-to-day development.</p>
         </div>
-        <p class="text-justify">
-          A website for a local hairdresser.
-          Coded via HTML5 only, not using any slow WP core. With attention to every
-          small detail, which sometimes isn't possible in WordPress or other editors.
-        </p>
-        <a class="project-link" target="_blank" href="http://atelierangelika.cz/">
-          Check it out!
-        </a>
-      </div>
-    </div>
-  </section>
-  <section id="travel-experience">
-    <div class="user-details">
-      <h1>Personal countrylist</h1>
-      <div class="country-table-wrapper">
-        <table class="country-table">
-          <thead>
-            <tr>
-              <th>Country</th>
-              <th>Purpose</th>
-              <th>Work experience</th>
-            </tr>
-          </thead>
-          <tbody>
-            <!-- Original -->
-            <tr>
-              <td><img src="https://flagcdn.com/w40/cz.png" class="flag-icon" alt="Czech Republic Flag" /> Czech Republic</td>
-              <td><span class="tag">Home</span> <span class="tag">Business</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" checked disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
-            <tr>
-              <td><img src="https://flagcdn.com/w40/at.png" class="flag-icon" alt="Austria Flag" /> Austria</td>
-              <td><span class="tag">Study</span><span class="tag">Work</span><span class="tag">Internship</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" checked disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
-            <tr>
-              <td><img src="https://flagcdn.com/w40/de.png" class="flag-icon" alt="Germany Flag" /> Germany</td>
-              <td><span class="tag">Work</span> <span class="tag">Business</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" checked disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
-            <tr>
-              <td><img src="https://flagcdn.com/w40/be.png" class="flag-icon" alt="Belgium Flag" /> Belgium</td>
-              <td><span class="tag">Work</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" checked disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
-            <tr>
-              <td><img src="https://flagcdn.com/w40/ru.png" class="flag-icon" alt="Russia Flag" /> Russia</td>
-              <td><span class="tag">Travel</span> <span class="tag">Study</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
-            <tr>
-              <td><img src="https://flagcdn.com/w40/us.png" class="flag-icon" alt="USA Flag" /> USA</td>
-              <td><span class="tag">Travel</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
-            <tr>
-              <td><img src="https://flagcdn.com/w40/es.png" class="flag-icon" alt="Spain Flag" /> Spain</td>
-              <td><span class="tag">Travel</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
-            <tr>
-              <td><img src="https://flagcdn.com/w40/pt.png" class="flag-icon" alt="Portugal Flag" /> Portugal</td>
-              <td><span class="tag">Travel</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
-            <tr>
-              <td><img src="https://flagcdn.com/w40/hr.png" class="flag-icon" alt="Croatia Flag" /> Croatia</td>
-              <td><span class="tag">Travel</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
-            <tr>
-              <td><img src="https://flagcdn.com/w40/it.png" class="flag-icon" alt="Italy Flag" /> Italy</td>
-              <td><span class="tag">Travel</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
-            <tr>
-              <td><img src="https://flagcdn.com/w40/gr.png" class="flag-icon" alt="Greece Flag" /> Greece</td>
-              <td><span class="tag">Travel</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
-            <tr>
-              <td><img src="https://flagcdn.com/w40/se.png" class="flag-icon" alt="Sweden Flag" /> Sweden</td>
-              <td><span class="tag">Travel</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
-            <tr>
-              <td><img src="https://flagcdn.com/w40/eg.png" class="flag-icon" alt="Egypt Flag" /> Egypt</td>
-              <td><span class="tag">Travel</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
-            <tr>
-              <td><img src="https://flagcdn.com/w40/mt.png" class="flag-icon" alt="Malta Flag" /> Malta</td>
-              <td><span class="tag">Travel</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
+        <span class="go">→</span>
+      </a>
 
-            <tr>
-              <td><img src="https://flagcdn.com/w40/sk.png" class="flag-icon" alt="Slovakia Flag" /> Slovakia</td>
-              <td><span class="tag">Travel</span></td>
-              <td><label class="checkbox-container"><input type="checkbox" disabled><span
-                    class="checkmark"></span></label></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+      <a class="work-item reveal" href="https://superthesis.de/" target="_blank" rel="noopener">
+        <span class="role">Previous</span>
+        <div>
+          <h3>SuperThesis.de</h3>
+          <p>Earlier chapter of the same logistics and supply chain work.</p>
+        </div>
+        <span class="go">→</span>
+      </a>
 
-  <section id="blog">
-    <div class="user-details">
-      <h1>Blog? wip</h1>
-      <p>
-        Currently working on a blog section where I will share my experiences from DACH market expansions,
-        e-commerce trends and IT development.</p>
-      <a class="project-link" href="https://jansvanda.github.io/blog">
-        Check it out!
+      <a class="work-item reveal" href="https://holzworx.de/" target="_blank" rel="noopener">
+        <span class="role">Previous</span>
+        <div>
+          <h3>Holzworx.de</h3>
+          <p>Earlier chapter of the same logistics and supply chain work.</p>
+        </div>
+        <span class="go">→</span>
+      </a>
+
+      <a class="work-item reveal" href="https://123-transporter.at/" target="_blank" rel="noopener">
+        <span class="role">Previous</span>
+        <div>
+          <h3>123-Transporter.at</h3>
+          <p>Earlier chapter of the same logistics and supply chain work.</p>
+        </div>
+        <span class="go">→</span>
+      </a>
+
+      <a class="work-item reveal" href="https://podporujicesko.cz/" target="_blank" rel="noopener">
+        <span class="role">Co-founder</span>
+        <div>
+          <h3>Podporuji Česko</h3>
+          <p>An app for Czechia and Slovakia that helps people find local companies and products and visit their shops in three clicks — built for small and medium businesses who cannot afford Facebook and Google ads.</p>
+        </div>
+        <span class="go">→</span>
+      </a>
+
+      <a class="work-item reveal" href="https://play.google.com/store/apps/details?id=com.svandasek.hzsjmk_vyjezdy" target="_blank" rel="noopener">
+        <span class="role">Creator</span>
+        <div>
+          <h3>Aplikace Výjezdy hasičů</h3>
+          <p>Fire brigade departure notifications in Flutter, with a Python backend, Firestore and push notifications — used by at least 30,000 people nationwide.</p>
+        </div>
+        <span class="go">→</span>
       </a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer class="footer">
-    <p style="font-weight: 200;"><i>"Co chceš, můžeš" - Tomáš Baťa</i></p>
-  </footer>
+<!-- ── Tech stack ─────────────────────────────────────── -->
+<section class="sec" id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">03</span>
+      <h2 class="display">IT &amp; tech</h2>
+      <span class="eyebrow" style="margin-left:auto">Tools I actually use</span>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-cell"><i class="devicon-flutter-plain"></i><span>Flutter</span></div>
+      <div class="stack-cell"><i class="devicon-python-plain"></i><span>Python</span></div>
+      <div class="stack-cell"><i class="devicon-nodejs-plain"></i><span>Node.js</span></div>
+      <div class="stack-cell"><i class="devicon-java-plain"></i><span>Java</span></div>
+      <div class="stack-cell"><i class="devicon-kotlin-plain-wordmark"></i><span>Kotlin</span></div>
+      <div class="stack-cell"><i class="devicon-php-plain"></i><span>PHP</span></div>
+      <div class="stack-cell"><i class="devicon-html5-plain-wordmark"></i><span>HTML5</span></div>
+      <div class="stack-cell"><i class="devicon-mysql-plain-wordmark"></i><span>MySQL</span></div>
+      <div class="stack-cell"><i class="devicon-mongodb-plain-wordmark"></i><span>MongoDB</span></div>
+      <div class="stack-cell"><i class="devicon-express-original"></i><span>Express</span></div>
+      <div class="stack-cell"><i class="devicon-firebase-plain"></i><span>Firebase</span></div>
+      <div class="stack-cell"><i class="devicon-android-plain"></i><span>Android</span></div>
+      <div class="stack-cell"><i class="devicon-github-original-wordmark"></i><span>GitHub</span></div>
+      <div class="stack-cell"><i class="devicon-photoshop-plain"></i><span>Photoshop</span></div>
+      <div class="stack-cell"><i class="devicon-slack-plain"></i><span>Slack</span></div>
+      <div class="stack-cell"><i class="devicon-visualstudio-plain"></i><span>VS Code</span></div>
+    </div>
+  </div>
+</section>
 
-  <!-- Import JS: Particles Theme -->
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-  <!-- Import JS: Sweet Scroll -->
-  <script src="./assets/js/sweet-scroll.min.js"></script>
-  <!-- Import JS: Main Script -->
-  <script src="./assets/js/main.js"></script>
-</body>
+<!-- ── Projects ───────────────────────────────────────── -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">04</span>
+      <h2 class="display">Featured projects</h2>
+      <span class="eyebrow" style="margin-left:auto">Apps, websites &amp; themes</span>
+    </div>
 
-</html>
+    <div class="project-grid">
+      <article class="project">
+        <div class="project-media"><img src="{{ '/assets/img/podporujicesko1.png' | relative_url }}" alt="Podporuji Česko app" loading="lazy" /></div>
+        <div class="project-body">
+          <h3>[App] Podporuji Česko</h3>
+          <div class="project-icons">
+            <i class="devicon-flutter-plain"></i><i class="devicon-android-plain"></i>
+            <i class="devicon-apple-original"></i><i class="devicon-wordpress-plain"></i>
+          </div>
+          <p>Built in Flutter, supports both Android and iOS. An app in Czechia and Slovakia to help people find local companies and products and visit their shops in three clicks.</p>
+          <a class="project-link" href="https://podporujicesko.cz/" target="_blank" rel="noopener">Website <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media"><img src="{{ '/assets/img/vyjedzdy.png' | relative_url }}" alt="Aplikace Výjezdy hasičů HZS" loading="lazy" /></div>
+        <div class="project-body">
+          <h3>[App] Výjezdy hasičů HZS</h3>
+          <div class="project-icons">
+            <i class="devicon-flutter-plain"></i><i class="devicon-dart-plain-wordmark"></i>
+            <i class="devicon-android-plain"></i><i class="devicon-firebase-plain"></i>
+          </div>
+          <p>Coding with Google's Flutter framework is super easy. Fire brigade departures for JMK, PAR, MSK, SČK and Vysočina — with a Python backend, Firestore and push notifications.</p>
+          <a class="project-link" href="https://play.google.com/store/apps/details?id=com.svandasek.hzsjmk_vyjezdy" target="_blank" rel="noopener">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media"><img src="{{ '/assets/img/signalwifiicons.png' | relative_url }}" alt="Signal and WiFi icons theme" loading="lazy" /></div>
+        <div class="project-body">
+          <h3>[Android mod] Signal &amp; WiFi Icons</h3>
+          <div class="project-icons">
+            <i class="devicon-kotlin-plain-wordmark"></i><i class="devicon-android-plain"></i>
+            <i class="devicon-androidstudio-plain"></i><i class="devicon-photoshop-plain"></i>
+          </div>
+          <p>A project that started in 2017 with the need to modify the visuals of the Android Marshmallow system. Right now there are thousands of active users. Details matter.</p>
+          <a class="project-link" href="https://play.google.com/store/apps/details?id=svandasek.theme.signalicons" target="_blank" rel="noopener">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media"><img src="{{ '/assets/img/vyjezdyhasicu.png' | relative_url }}" alt="Aplikace Výjezdy hasičů" loading="lazy" /></div>
+        <div class="project-body">
+          <h3>[App] Výjezdy hasičů</h3>
+          <div class="project-icons">
+            <i class="devicon-java-plain"></i><i class="devicon-android-plain"></i>
+            <i class="devicon-python-plain"></i>
+          </div>
+          <p>An application for Android devices that displays fire brigade departures for the Pardubice region. It has a backend on a Raspberry Pi running a Python script that checks for updates 24/7.</p>
+          <a class="project-link" href="https://play.google.com/store/apps/details?id=com.svandasek.pardubickykraj.vyjezdy" target="_blank" rel="noopener">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media"><img src="{{ '/assets/img/penzionslunnyvrch.jpg' | relative_url }}" alt="Accommodation website" loading="lazy" /></div>
+        <div class="project-body">
+          <h3>Accommodation website</h3>
+          <div class="project-icons"><i class="devicon-php-plain"></i><i class="devicon-html5-plain-wordmark"></i></div>
+          <p>A website created for a family accommodation in the Czech Republic. It is based on PHP Nette and contains cool animations and features.</p>
+          <a class="project-link" href="https://www.penzionslunnyvrch.cz" target="_blank" rel="noopener">Ubytování Dolní Dunajovice <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media"><img src="{{ '/assets/img/atelier.jpg' | relative_url }}" alt="Hair salon website" loading="lazy" /></div>
+        <div class="project-body">
+          <h3>Hair salon website</h3>
+          <div class="project-icons"><i class="devicon-html5-plain-wordmark"></i><i class="devicon-css3-plain"></i></div>
+          <p>A website for a local hairdresser, coded in HTML5 only — no slow WordPress core. With attention to every small detail, which sometimes isn't possible in WordPress or other editors.</p>
+          <a class="project-link" href="http://atelierangelika.cz/" target="_blank" rel="noopener">Check it out <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── Journeys ───────────────────────────────────────── -->
+<section class="sec" id="journeys">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">05</span>
+      <h2 class="display">Journeys</h2>
+      <span class="eyebrow" style="margin-left:auto">Where I have been</span>
+    </div>
+
+    <div class="jr-head" data-carousel>
+      <div class="view-toggle" data-view-toggle="journeyView">
+        <button class="is-on" data-view="carousel">Carousel</button>
+        <button data-view="grid">Grid</button>
+      </div>
+      <div class="car-nav">
+        <button type="button" data-car-prev aria-label="Previous journeys">←</button>
+        <button type="button" data-car-next aria-label="Next journeys">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel" id="journeyView">
+    {% assign journeys = site.journeys | sort: "order" %}
+    {% for j in journeys %}
+    <a class="jr-card" href="{{ j.url | relative_url }}" data-tags="{{ j.tags | join: ' ' }} {{ j.year }}">
+      {% if j.cover %}
+        <img src="{{ j.cover | relative_url }}" alt="{{ j.title }} — {{ j.place }}" loading="lazy" />
+      {% else %}
+        <div class="jr-ph"><span>{{ j.title }}</span><em>{{ j.place }} · {{ j.year }}</em></div>
+      {% endif %}
+      <span class="jr-badge">{{ j.year }}</span>
+      <div class="jr-card-body">
+        <div class="yr">{{ j.place }} · {{ j.year }}</div>
+        <h3>{{ j.title }}</h3>
+        <p>{{ j.summary }}</p>
+        <span class="more">Open the journal →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="wrap" style="margin-top:10px">
+    <a class="btn" href="{{ '/journeys/' | relative_url }}">All journeys</a>
+  </div>
+</section>
+
+<!-- ── Thoughts ───────────────────────────────────────── -->
+<section class="sec thoughts" id="thoughts">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">06</span>
+      <h2 class="display">Thoughts</h2>
+      <span class="eyebrow" style="margin-left:auto">Written by me — not by an algorithm</span>
+    </div>
+
+    <div class="thought-grid">
+      {% for note in site.notes limit: 4 %}
+      <a class="thought {{ note.kind }}" href="{{ note.url | relative_url }}">
+        {% if note.image %}
+        <div class="thought-media"><img src="{{ note.image | relative_url }}" alt="{{ note.title }}" loading="lazy" /></div>
+        {% endif %}
+        <span class="k">{{ note.date | date: "%d.%m.%Y" }}</span>
+        <blockquote>{{ note.title }}</blockquote>
+        <span class="by">{{ note.attribution }}</span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div style="margin-top:26px">
+      <a class="btn" href="{{ '/thoughts/' | relative_url }}">All thoughts</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Journal ────────────────────────────────────────── -->
+<section class="sec" id="journal">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">07</span>
+      <h2 class="display">Journal</h2>
+      <span class="eyebrow" style="margin-left:auto">Latest entries</span>
+    </div>
+
+    {% for post in site.posts limit: 6 %}
+    <a class="jrow reveal" href="{{ post.url | relative_url }}">
+      <span class="date">{{ post.date | date: "%d.%m.%Y" }}</span>
+      <h3>{{ post.title }}</h3>
+      <span class="tag">{{ post.categories | join: " · " }}</span>
+      <span class="arrow">→</span>
+    </a>
+    {% endfor %}
+
+    <div style="margin-top:30px">
+      <a class="btn" href="{{ '/journal/' | relative_url }}">Read the journal</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Countries ──────────────────────────────────────── -->
+<section class="sec" id="countries">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">08</span>
+      <h2 class="display">Countries</h2>
+      <span class="eyebrow" style="margin-left:auto">Personal country list</span>
+    </div>
+    <div class="flags">
+      <span class="flag"><img src="https://flagcdn.com/w40/cz.png" alt="Czech Republic" /> Czech Republic · Home</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/at.png" alt="Austria" /> Austria · Study</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/de.png" alt="Germany" /> Germany · Work</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/be.png" alt="Belgium" /> Belgium · Work</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/us.png" alt="USA" /> USA · Travel 2025</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/pt.png" alt="Portugal" /> Portugal · Travel</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/vn.png" alt="Vietnam" /> Vietnam · Planned 2026</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/hr.png" alt="Croatia" /> Croatia</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/it.png" alt="Italy" /> Italy</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/gr.png" alt="Greece" /> Greece</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/se.png" alt="Sweden" /> Sweden</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/eg.png" alt="Egypt" /> Egypt</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/mt.png" alt="Malta" /> Malta</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/sk.png" alt="Slovakia" /> Slovakia</span>
+    </div>
+  </div>
+</section>

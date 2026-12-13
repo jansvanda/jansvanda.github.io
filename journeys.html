@@ -1,0 +1,37 @@
+---
+layout: default
+title: "Journeys"
+permalink: /journeys/
+eyebrow: "Travel journal"
+lede: "Every place I have been, written as it happened. Tap a journey to read the diary — photos and text between."
+---
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="filters" data-filter-group="journeyGrid">
+      <button class="is-on" data-filter="all">All</button>
+      <button data-filter="2025">2025</button>
+      <button data-filter="2026">2026</button>
+      <button data-filter="Travel">Travel</button>
+    </div>
+
+    <div class="jr-grid" id="journeyGrid">
+      {% assign journeys = site.journeys | sort: "order" %}
+      {% for j in journeys %}
+      <a class="jr-card" href="{{ j.url | relative_url }}" data-tags="{{ j.tags | join: ' ' }} {{ j.year }}">
+        {% if j.cover %}
+          <img src="{{ j.cover | relative_url }}" alt="{{ j.title }} — {{ j.place }}" loading="lazy" />
+        {% else %}
+          <div class="jr-ph"><span>{{ j.title }}</span><em>{{ j.place }} · {{ j.year }}</em></div>
+        {% endif %}
+        <span class="jr-badge">{{ j.year }}{% if j.status == "planned" %} · planned{% endif %}</span>
+        <div class="jr-card-body">
+          <div class="yr">{{ j.place }} · {{ j.year }}</div>
+          <h3>{{ j.title }}</h3>
+          <p>{{ j.summary }}</p>
+          <span class="more">Open the journal →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="page-shell">
+  <header class="page-head wrap">
+    <span class="eyebrow">{{ page.eyebrow | default: 'Archive' }}</span>
+    <h1 class="display">{{ page.title }}</h1>
+    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+  </header>
+  <div class="page-body wrap">
+    {{ content }}
+  </div>
+</article>

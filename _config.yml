@@ -1,0 +1,89 @@
+# ─────────────────────────────────────────────────────────────
+#  Jan Svanda — personal site
+#  Jekyll on GitHub Pages (legacy build, github-pages gem)
+# ─────────────────────────────────────────────────────────────
+
+title: "Jan Svanda"
+name: "Jan Svanda"
+tagline: "E-commerce · Development · Founder · Travel"
+description: >-
+  Freelancer and digital founder from Brno, Czechia. I build e-commerce and logistics
+  software for the DACH market, create mobile apps used by tens of thousands of people,
+  and keep a photo journal of every place I have been.
+
+url: "https://jansvanda.github.io"
+baseurl: ""
+lang: "en"
+locale: "en_US"
+timezone: "Europe/Prague"
+
+logo: "/assets/img/brand/logo-mark.png"
+favicon: "/assets/img/brand/logo-mark.png"
+apple_touch_icon: "/assets/img/brand/logo-mark.png"
+
+author:
+  name: "Jan Švanda"
+  email: "svandasek@seznam.cz"
+  web: "https://jansvanda.github.io"
+  github: "https://github.com/jansvanda"
+  linkedin: "https://www.linkedin.com/in/jan-svanda/"
+  x: "https://x.com/honzajefreak"
+
+# ── Build ─────────────────────────────────────────────────
+markdown: kramdown
+highlighter: none
+permalink: /journal/:title/
+paginate: 9
+paginate_path: /journal/page:num/
+future: true
+encoding: utf-8
+incremental: false
+
+sass:
+  sass_dir: _sass
+  style: compressed
+
+plugins:
+  - jekyll-paginate
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+  - jekyll-redirect-from
+
+collections:
+  notes:
+    output: true
+    permalink: /thoughts/:name/
+  journeys:
+    output: true
+    permalink: /journeys/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: "Jan Švanda"
+      lang: cs
+      trip: usa-2025
+      cover: "/assets/img/journeys/usa-2025.jpg"
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
+  - scope:
+      path: ""
+      type: journeys
+    values:
+      layout: journey
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .DS_Store
+  - "noebuilders logo.png"
+  - "noebuilders-logo.png"

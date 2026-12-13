@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{% assign trip_posts = site.posts | where: "trip", page.slug | sort: "date" %}
+<article class="journey-page">
+  <header class="journey-head wrap">
+    <a class="back-link mono" href="{{ '/journeys/' | relative_url }}">← All journeys</a>
+    <div class="journey-title">
+      <div>
+        <span class="eyebrow">{{ page.place }} · {{ page.year }}</span>
+        <h1 class="display">{{ page.title }}</h1>
+        {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+      </div>
+      <div class="journey-stat mono">
+        <span class="js-count" data-count="{{ trip_posts.size }}">0</span>
+        <span>journal entries</span>
+      </div>
+    </div>
+  </header>
+
+  {% if page.cover %}
+  <figure class="journey-cover">
+    <img src="{{ page.cover | relative_url }}" alt="{{ page.title }} — {{ page.place }}" loading="lazy" />
+  </figure>
+  {% endif %}
+
+  <div class="journey-body wrap">
+    {{ content }}
+  </div>
+
+  <section class="journey-entries wrap">
+    <div class="sec-head">
+      <span class="idx">{{ page.year | slice: 0, 4 }}</span>
+      <h2 class="display">The diary</h2>
+      <span class="eyebrow" style="margin-left:auto">{{ trip_posts.size }} entries</span>
+    </div>
+    {% if trip_posts.size > 0 %}
+      {% for post in trip_posts %}
+      <a class="jrow reveal" href="{{ post.url | relative_url }}">
+        <span class="date mono">{{ post.date | date: "%d.%m.%Y" }}</span>
+        <h3 class="display">{{ post.title }}</h3>
+        <span class="tag mono">{{ post.categories | join: " · " }}</span>
+        <span class="arrow">→</span>
+      </a>
+      {% endfor %}
+    {% else %}
+      <p class="empty-state">No entries yet. This journey is written as it happens — photos and text land here
+      as soon as there is something worth writing down.</p>
+    {% endif %}
+  </section>
+</article>

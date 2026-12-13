@@ -1,0 +1,36 @@
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Jan Svanda — home">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="{{ '/assets/img/brand/logo-mark.png' | relative_url }}" alt="" width="275" height="217" />
+      </span>
+      <span class="brand-word" data-split="letters">JAN SVANDA</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="{{ '/journeys/' | relative_url }}">Journeys</a>
+      <a href="{{ '/journal/' | relative_url }}">Journal</a>
+      <a href="{{ '/thoughts/' | relative_url }}">Thoughts</a>
+      <a href="{{ '/' | relative_url }}#work">Work</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark theme">
+        <span class="tt-track" aria-hidden="true"><span class="tt-thumb"></span></span>
+        <span class="tt-label" id="themeLabel">Dark</span>
+      </button>
+      <a class="btn btn-solid nav-cta" href="mailto:{{ site.author.email }}">Get in touch</a>
+      <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="{{ '/journeys/' | relative_url }}">Journeys</a>
+    <a href="{{ '/journal/' | relative_url }}">Journal</a>
+    <a href="{{ '/thoughts/' | relative_url }}">Thoughts</a>
+    <a href="{{ '/' | relative_url }}#work">Work</a>
+    <a href="mailto:{{ site.author.email }}">Get in touch</a>
+  </div>
+</header>

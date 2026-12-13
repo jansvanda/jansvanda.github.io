@@ -1,0 +1,9 @@
+<nav class="pager" aria-label="Pagination">
+  {% if paginator.previous_page %}
+    <a class="btn" href="{{ paginator.previous_page_path | relative_url }}">← Newer</a>
+  {% endif %}
+  <span class="mono" style="align-self:center">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+  {% if paginator.next_page %}
+    <a class="btn" href="{{ paginator.next_page_path | relative_url }}">Older →</a>
+  {% endif %}
+</nav>

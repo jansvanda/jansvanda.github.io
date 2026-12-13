@@ -1,0 +1,35 @@
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="{{ '/assets/img/brand/logo-mark.png' | relative_url }}" alt="" width="275" height="217" />
+      </span>
+      <p class="foot-quote">“Co chceš, můžeš.” <span>— Tomáš Baťa</span></p>
+    </div>
+    <div class="foot-col">
+      <h4 class="mono">Site</h4>
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <a href="{{ '/journeys/' | relative_url }}">Journeys</a>
+      <a href="{{ '/journal/' | relative_url }}">Journal</a>
+      <a href="{{ '/thoughts/' | relative_url }}">Thoughts</a>
+    </div>
+    <div class="foot-col">
+      <h4 class="mono">Elsewhere</h4>
+      <a href="{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>
+      <a href="{{ site.author.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="{{ site.author.x }}" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="mailto:{{ site.author.email }}">Email</a>
+    </div>
+    <div class="foot-col">
+      <h4 class="mono">Elsewhere</h4>
+      <a href="https://podporujicesko.cz/" target="_blank" rel="noopener">Podporuji Česko</a>
+      <a href="https://www.penzionslunnyvrch.cz" target="_blank" rel="noopener">Penzion Slunný vrch</a>
+      <a href="/gdpr.html">Privacy (GDPR)</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom mono">
+    <span>© {{ 'now' | date: "%Y" }} Jan Švanda</span>
+    <span>Jekyll · GitHub Pages</span>
+    <span>Brno, CZ</span>
+  </div>
+</footer>

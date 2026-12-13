@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<article class="note-page wrap">
+  <a class="back-link mono" href="{{ '/thoughts/' | relative_url }}">← Thoughts</a>
+  <div class="note-page-grid">
+    <div class="note-page-main">
+      <span class="eyebrow">{{ page.date | date: "%d.%m.%Y" }} · {{ page.attribution }}</span>
+      <h1 class="display">{{ page.title }}</h1>
+      <div class="note-content">{{ content }}</div>
+    </div>
+    {% if page.image %}
+    <figure class="note-page-media reveal">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" loading="lazy" />
+    </figure>
+    {% endif %}
+  </div>
+</article>

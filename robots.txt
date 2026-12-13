@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jansvanda.github.io/sitemap.xml

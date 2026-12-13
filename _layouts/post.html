@@ -1,0 +1,43 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-head wrap">
+    <a class="back-link mono" href="{{ '/journal/' | relative_url }}">← Journal</a>
+    <div class="post-meta mono">
+      <span>{{ page.date | date: "%d.%m.%Y" }}</span>
+      {% if page.trip %}
+        {% assign j = site.journeys | where: "slug", page.trip | first %}
+        {% if j %}<span><a href="{{ j.url | relative_url }}">{{ j.title }} {{ j.year }}</a></span>{% endif %}
+      {% endif %}
+      {% if page.categories and page.categories.size > 0 %}<span>{{ page.categories | join: " · " }}</span>{% endif %}
+    </div>
+    <h1 class="display">{{ page.title }}</h1>
+    {% if page.standfirst %}<p class="standfirst">{{ page.standfirst }}</p>{% endif %}
+  </header>
+
+  {% if page.cover %}
+  <figure class="post-cover">
+    <img src="{{ page.cover | relative_url }}" alt="{{ page.title }}" loading="lazy" />
+  </figure>
+  {% endif %}
+
+  <div class="post-body wrap">
+    {{ content }}
+  </div>
+
+  <nav class="post-nav wrap" aria-label="More entries">
+    {% if page.previous %}
+      <a class="pn-card" href="{{ page.previous.url | relative_url }}">
+        <span class="mono">← Previous</span>
+        <span class="display">{{ page.previous.title }}</span>
+      </a>
+    {% endif %}
+    {% if page.next %}
+      <a class="pn-card is-next" href="{{ page.next.url | relative_url }}">
+        <span class="mono">Next →</span>
+        <span class="display">{{ page.next.title }}</span>
+      </a>
+    {% endif %}
+  </nav>
+</article>
