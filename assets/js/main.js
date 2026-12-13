@@ -3,7 +3,7 @@
    1. Theme (light / dark)      5. Carousel + filters
    2. WebGL light field         6. Cursor + magnetic
    3. Scroll engine             7. Counters + tilt
-   4. Reveals + logo animation  8. Utilities
+   4. Reveals + text motion   8. Utilities
    ========================================================= */
 (function () {
   "use strict";
@@ -175,7 +175,6 @@
   /* ── 3. Scroll engine ─────────────────────────────────── */
   var nav = doc.getElementById("nav");
   var progressBar = doc.getElementById("progressBar");
-  var mark = $(".nav .brand-mark");
   var brandWord = $(".brand-word");
   var lastScroll = window.scrollY, velocity = 0, ticking = false;
 
@@ -185,11 +184,6 @@
     if (progressBar) progressBar.style.width = (y / max) * 100 + "%";
     if (nav) nav.classList.toggle("is-stuck", y > 40);
 
-    if (mark) {
-      var p = clamp(y / (window.innerHeight * 0.85), 0, 1);
-      mark.style.setProperty("--spin", (y * 0.09) + "deg");
-      mark.style.setProperty("--mark-scale", (1 - p * 0.14).toFixed(3));
-    }
     if (brandWord) brandWord.style.letterSpacing = (0.12 + clamp(y / (window.innerHeight * 1.2), 0, 1) * 0.07).toFixed(3) + "em";
 
     velocity = y - lastScroll;
@@ -260,12 +254,14 @@
       var down = false, startX = 0, startScroll = 0, moved = false;
       track.addEventListener("pointerdown", function (e) {
         down = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
-        track.classList.add("is-dragging");
       });
       window.addEventListener("pointermove", function (e) {
         if (!down) return;
         var dx = e.clientX - startX;
-        if (Math.abs(dx) > 4) moved = true;
+        if (Math.abs(dx) > 12) {
+          if (!moved) track.classList.add("is-dragging");
+          moved = true;
+        }
         track.scrollLeft = startScroll - dx;
       });
       window.addEventListener("pointerup", function () {
@@ -273,7 +269,6 @@
         down = false;
         track.classList.remove("is-dragging");
       });
-      track.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
     }
   });
 
@@ -355,29 +350,7 @@
     }
   }
 
-  /* ── 7. Counters ──────────────────────────────────────── */
-  var counters = $$(".js-count");
-  if (counters.length && "IntersectionObserver" in window) {
-    var cObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
-        var target = parseInt(el.getAttribute("data-count"), 10) || 0;
-        var start = performance.now(), dur = 1400;
-        function tick(now) {
-          var p = clamp((now - start) / dur, 0, 1);
-          var eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(target * eased);
-          if (p < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-        cObs.unobserve(el);
-      });
-    }, { threshold: 0.4 });
-    counters.forEach(function (c) { cObs.observe(c); });
-  }
-
-  /* ── 8. Mobile menu + misc ────────────────────────────── */
+  /* ── 7. Mobile menu + misc ────────────────────────────── */
   var burger = doc.getElementById("navBurger");
   var mobileMenu = doc.getElementById("mobileMenu");
   if (burger && mobileMenu) {

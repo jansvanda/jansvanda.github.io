@@ -2,14 +2,14 @@
 layout: default
 title: "Jan Švanda"
 permalink: /
-description: "Freelancer and digital founder from Brno — e-commerce, development, founder. Travel journal and notes from the road."
+description: "Freelancer and digital founder from Dolní Dunajovice — e-commerce, development, founder. Travel journal and notes from the road."
 ---
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-in">
     <div class="hero-top">
       <span class="est-badge"><span class="est-dot"></span> EST. <b>2015</b></span>
-      <span class="eyebrow">Brno, Czechia — working worldwide</span>
+      <span class="eyebrow">Dolní Dunajovice, Czechia — working worldwide</span>
     </div>
 
     <h1 class="hero-name">
@@ -22,7 +22,7 @@ description: "Freelancer and digital founder from Brno — e-commerce, developme
     </div>
 
     <p class="lede" style="margin-top:22px">
-      Freelancer and digital founder from Brno. I build e-commerce and logistics software for the
+      Freelancer and digital founder from Dolní Dunajovice. I build e-commerce and logistics software for the
       DACH market, ship mobile apps used by tens of thousands of people — and keep a photo journal
       of everywhere I have been.
     </p>
@@ -53,6 +53,24 @@ description: "Freelancer and digital founder from Brno — e-commerce, developme
   </div>
 </div>
 
+<section class="home-paths" aria-label="Start here">
+  <div class="wrap home-paths-in">
+    <div class="home-paths-intro">
+      <span class="idx">00</span>
+      <div>
+        <span class="eyebrow">Start here</span>
+        <h2 class="display">Work, road, notes.</h2>
+        <p>Three ways into the site — the work I do, the places I visit, and the ideas I keep collecting.</p>
+      </div>
+    </div>
+    <div class="home-paths-links">
+      <a href="#work"><span class="mono">01 / Work</span><strong>Projects &amp; experience</strong><em>→</em></a>
+      <a href="#journeys"><span class="mono">02 / Journeys</span><strong>Travel journals</strong><em>→</em></a>
+      <a href="#journal"><span class="mono">03 / Journal</span><strong>Latest entries</strong><em>→</em></a>
+    </div>
+  </div>
+</section>
+
 <!-- ── About ─────────────────────────────────────────── -->
 <section class="sec" id="about">
   <div class="wrap">
@@ -65,7 +83,7 @@ description: "Freelancer and digital founder from Brno — e-commerce, developme
     <div class="about-grid">
       <div class="about-text reveal">
         <p>
-          Junior IT developer, freelancer and digital founder from Brno (CZE, South Moravia) with a
+          Junior IT developer, freelancer and digital founder from Dolní Dunajovice (CZE, South Moravia) with a
           passion for exciting projects in e-commerce. I finished my Bachelor degree in High Tech
           Manufacturing at FH Campus University in Vienna, and I think of technology as a tool to
           make our lives easier.
@@ -92,12 +110,6 @@ description: "Freelancer and digital founder from Brno — e-commerce, developme
       </aside>
     </div>
 
-    <div class="stats">
-      <div class="stat"><div class="n"><span class="js-count" data-count="{{ site.posts.size | plus: 0 }}">0</span></div><span class="l">Journal entries</span></div>
-      <div class="stat"><div class="n"><span class="js-count" data-count="{{ site.journeys.size | plus: 0 }}">0</span></div><span class="l">Journeys</span></div>
-      <div class="stat"><div class="n">30<em>K+</em></div><span class="l">People reached</span></div>
-      <div class="stat"><div class="n">11</div><span class="l">Years since 2015</span></div>
-    </div>
   </div>
 </section>
 
@@ -306,7 +318,7 @@ description: "Freelancer and digital founder from Brno — e-commerce, developme
   <div class="carousel" id="journeyView">
     {% assign journeys = site.journeys | sort: "order" %}
     {% for j in journeys %}
-    <a class="jr-card" href="{{ j.url | relative_url }}" data-tags="{{ j.tags | join: ' ' }} {{ j.year }}">
+    <a class="jr-card" href="{{ j.url | relative_url }}{% if j.slug == 'usa-2025' %}#diary{% endif %}" data-tags="{{ j.tags | join: ' ' }} {{ j.year }}">
       {% if j.cover %}
         <img src="{{ j.cover | relative_url }}" alt="{{ j.title }} — {{ j.place }}" loading="lazy" />
       {% else %}
@@ -395,7 +407,9 @@ description: "Freelancer and digital founder from Brno — e-commerce, developme
       <span class="flag"><img src="https://flagcdn.com/w40/be.png" alt="Belgium" /> Belgium · Work</span>
       <span class="flag"><img src="https://flagcdn.com/w40/us.png" alt="USA" /> USA · Travel 2025</span>
       <span class="flag"><img src="https://flagcdn.com/w40/pt.png" alt="Portugal" /> Portugal · Travel</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/vn.png" alt="Vietnam" /> Vietnam · Planned 2026</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/tw.png" alt="Taiwan" /> Taiwan · Travel 2026</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/vn.png" alt="Vietnam" /> Vietnam · Travel 2026</span>
+      <span class="flag"><img src="https://flagcdn.com/w40/sg.png" alt="Singapore" /> Singapore · Travel 2026</span>
       <span class="flag"><img src="https://flagcdn.com/w40/hr.png" alt="Croatia" /> Croatia</span>
       <span class="flag"><img src="https://flagcdn.com/w40/it.png" alt="Italy" /> Italy</span>
       <span class="flag"><img src="https://flagcdn.com/w40/gr.png" alt="Greece" /> Greece</span>
