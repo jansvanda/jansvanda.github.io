@@ -33,14 +33,14 @@ description: "Freelancer and digital founder from Dolní Dunajovice — e-commer
       <a class="btn" href="#work">Work &amp; projects</a>
     </div>
 
+    <div class="hero-photo" aria-label="Portrait of Jan Švanda">
+      <img src="{{ '/assets/img/jan-svanda-portfolio.png' | relative_url }}" alt="Jan Švanda" />
+    </div>
+
     <div class="hero-foot">
       <p>Currently supporting the logistics company EasyCargo, co-founding Podporuji Česko and
       writing about the road in between.</p>
       <span class="scroll-cue"><i>↓</i> Scroll</span>
-    </div>
-
-    <div class="hero-photo" aria-label="Portrait of Jan Švanda">
-      <img src="{{ '/assets/img/jan-svanda-portfolio.png' | relative_url }}" alt="Jan Švanda" />
     </div>
   </div>
 </section>
@@ -84,9 +84,6 @@ description: "Freelancer and digital founder from Dolní Dunajovice — e-commer
 
     <div class="about-grid">
       <div class="about-text reveal">
-        <div class="about-logo reveal">
-          <img src="{{ '/assets/img/brand/logo-long.png' | relative_url }}" alt="Jan Svanda" />
-        </div>
         <p>
           Junior IT developer, freelancer and digital founder from Dolní Dunajovice (CZE, South Moravia) with a
           passion for exciting projects in e-commerce. I finished my Bachelor degree in High Tech
@@ -106,10 +103,10 @@ description: "Freelancer and digital founder from Dolní Dunajovice — e-commer
         </p>
       </div>
 
-      <aside class="about-card reveal">
-        <span class="mono">01 / THE PERSON BEHIND THE WORK</span>
-        <p>Based in South Moravia, working across borders, codebases and ideas.</p>
-      </aside>
+      <div class="about-mark reveal" aria-hidden="true">
+        <span class="about-mark-ring"></span>
+        <img src="{{ '/assets/img/brand/logo-mark-new.png' | relative_url }}" alt="" />
+      </div>
     </div>
 
   </div>
@@ -318,7 +315,7 @@ description: "Freelancer and digital founder from Dolní Dunajovice — e-commer
   </div>
 
   <div class="carousel" id="journeyView">
-    {% assign journeys = site.journeys | sort: "order" %}
+    {% assign journeys = site.journeys | sort: "order" | reverse %}
     {% for j in journeys %}
     <a class="jr-card" href="{{ j.url | relative_url }}{% if j.slug == 'usa-2025' %}#diary{% endif %}" data-tags="{{ j.tags | join: ' ' }} {{ j.year }}">
       {% if j.cover %}

@@ -15,7 +15,7 @@ lede: "Every place I have been, written as it happened. Tap a journey to read th
     </div>
 
     <div class="jr-grid" id="journeyGrid">
-      {% assign journeys = site.journeys | sort: "order" %}
+      {% assign journeys = site.journeys | sort: "order" | reverse %}
       {% for j in journeys %}
       <a class="jr-card" href="{{ j.url | relative_url }}" data-tags="{{ j.tags | join: ' ' }} {{ j.year }}">
         {% if j.cover %}
