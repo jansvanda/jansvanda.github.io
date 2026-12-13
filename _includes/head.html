@@ -13,8 +13,11 @@
   <meta name="description" content="{{ page.description | default: site.description | strip_newlines | truncate: 180 }}" />
   <meta name="author" content="{{ site.author.name }}" />
   <link rel="canonical" href="{{ page.url | absolute_url }}" />
-  <link rel="icon" type="image/png" href="{{ '/assets/img/brand/logo-favicon.png' | relative_url }}" />
-  <link rel="apple-touch-icon" href="{{ '/assets/img/brand/logo-favicon.png' | relative_url }}" />
+  <link rel="icon" href="{{ '/assets/img/brand/favicon.ico' | relative_url }}" />
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/brand/favicon-32x32.png' | relative_url }}" />
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/img/brand/favicon-16x16.png' | relative_url }}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/img/brand/apple-touch-icon.png' | relative_url }}" />
+  <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}" />
   <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}" />
