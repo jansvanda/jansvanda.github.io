@@ -141,21 +141,11 @@
 }
 
 // ── Homepage order ─────────────────────────────────────────
-// POZOR: toto určuje VIDITELNÉ pořadí sekcí na homepage.
-// Čísla u nadpisů (00–08) v index.html musí jít ve stejném pořadí —
-// jinak se na stránce čísla přeskakují (např. Journeys 02, pak Work 05).
+// Pořadí sekcí je rozhodující v index.html (About → Journeys → Journal →
+// Thoughts → Work experience → Tech stack → Projects → Countries) a CSS
+// už je jen řadí za sebou — žádné order:, protože by se pak čísla u nadpisů
+// (00–08) přestala shodovat s tím, co vidíš při scrollování.
 .home-page #main { display: flex; flex-direction: column; }
-.home-page #main > .hero { order: 1; }
-.home-page #main > .marquee { order: 2; }
-.home-page #main > .home-paths { order: 3; }
-.home-page #main > #about { order: 4; }
-.home-page #main > #journeys { order: 5; }
-.home-page #main > #journal { order: 6; }
-.home-page #main > #thoughts { order: 7; }
-.home-page #main > #work { order: 8; }
-.home-page #main > #stack { order: 9; }
-.home-page #main > #projects { order: 10; }
-.home-page #main > #countries { order: 11; }
 
 // ── Hero ───────────────────────────────────────────────────
 .hero {

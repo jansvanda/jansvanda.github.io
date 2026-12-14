@@ -112,6 +112,104 @@ description: "Freelancer and digital founder from Dolní Dunajovice — e-commer
   </div>
 </section>
 
+<!-- ── Journeys ───────────────────────────────────────── -->
+<section class="sec" id="journeys">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">02</span>
+      <h2 class="display">Journeys</h2>
+      <span class="eyebrow" style="margin-left:auto">Where I have been</span>
+    </div>
+
+    <div class="jr-head" data-carousel>
+      <div class="view-toggle" data-view-toggle="journeyView">
+        <button class="is-on" data-view="carousel">Carousel</button>
+        <button data-view="grid">Grid</button>
+      </div>
+      <div class="car-nav">
+        <button type="button" data-car-prev aria-label="Previous journeys">←</button>
+        <button type="button" data-car-next aria-label="Next journeys">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel" id="journeyView">
+    {% assign journeys = site.journeys | sort: "order" | reverse %}
+    {% for j in journeys %}
+    <a class="jr-card" href="{{ j.url | relative_url }}{% if j.slug == 'usa-2025' %}#diary{% endif %}" data-tags="{{ j.tags | join: ' ' }} {{ j.year }}">
+      {% if j.cover %}
+        <img src="{{ j.cover | relative_url }}" alt="{{ j.title }} — {{ j.place }}" loading="lazy" />
+      {% else %}
+        <div class="jr-ph"><span>{{ j.title }}</span><em>{{ j.place }} · {{ j.year }}</em></div>
+      {% endif %}
+      <span class="jr-badge">{{ j.year }}</span>
+      <div class="jr-card-body">
+        <div class="yr">{{ j.place }} · {{ j.year }}</div>
+        <h3>{{ j.title }}</h3>
+        <p>{{ j.summary }}</p>
+        <span class="more">Open the journal →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="wrap" style="margin-top:10px">
+    <a class="btn" href="{{ '/journeys/' | relative_url }}">All journeys</a>
+  </div>
+</section>
+
+<!-- ── Journal ────────────────────────────────────────── -->
+<section class="sec" id="journal">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">03</span>
+      <h2 class="display">Journal</h2>
+      <span class="eyebrow" style="margin-left:auto">Latest entries</span>
+    </div>
+
+    {% for post in site.posts limit: 6 %}
+    <a class="jrow reveal" href="{{ post.url | relative_url }}">
+      <span class="date">{{ post.date | date: "%d.%m.%Y" }}</span>
+      <h3>{{ post.title }}</h3>
+      <span class="tag">{{ post.categories | join: " · " }}</span>
+      <span class="arrow">→</span>
+    </a>
+    {% endfor %}
+
+    <div style="margin-top:30px">
+      <a class="btn" href="{{ '/journal/' | relative_url }}">Read the journal</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Thoughts ───────────────────────────────────────── -->
+<section class="sec thoughts" id="thoughts">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">04</span>
+      <h2 class="display">Thoughts</h2>
+      <span class="eyebrow" style="margin-left:auto">Written by me — not by an algorithm</span>
+    </div>
+
+    <div class="thought-grid">
+      {% for note in site.notes limit: 4 %}
+      <a class="thought {{ note.kind }}" href="{{ note.url | relative_url }}">
+        {% if note.image %}
+        <div class="thought-media"><img src="{{ note.image | relative_url }}" alt="{{ note.title }}" loading="lazy" /></div>
+        {% endif %}
+        <span class="k">{{ note.date | date: "%d.%m.%Y" }}</span>
+        <blockquote>{{ note.title }}</blockquote>
+        <span class="by">{{ note.attribution }}</span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div style="margin-top:26px">
+      <a class="btn" href="{{ '/thoughts/' | relative_url }}">All thoughts</a>
+    </div>
+  </div>
+</section>
+
 <!-- ── Work experience ────────────────────────────────── -->
 <section class="sec" id="work">
   <div class="wrap">
@@ -289,104 +387,6 @@ description: "Freelancer and digital founder from Dolní Dunajovice — e-commer
           <a class="project-link" href="http://atelierangelika.cz/" target="_blank" rel="noopener">Check it out <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4"/></svg></a>
         </div>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- ── Journeys ───────────────────────────────────────── -->
-<section class="sec" id="journeys">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="idx">02</span>
-      <h2 class="display">Journeys</h2>
-      <span class="eyebrow" style="margin-left:auto">Where I have been</span>
-    </div>
-
-    <div class="jr-head" data-carousel>
-      <div class="view-toggle" data-view-toggle="journeyView">
-        <button class="is-on" data-view="carousel">Carousel</button>
-        <button data-view="grid">Grid</button>
-      </div>
-      <div class="car-nav">
-        <button type="button" data-car-prev aria-label="Previous journeys">←</button>
-        <button type="button" data-car-next aria-label="Next journeys">→</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="carousel" id="journeyView">
-    {% assign journeys = site.journeys | sort: "order" | reverse %}
-    {% for j in journeys %}
-    <a class="jr-card" href="{{ j.url | relative_url }}{% if j.slug == 'usa-2025' %}#diary{% endif %}" data-tags="{{ j.tags | join: ' ' }} {{ j.year }}">
-      {% if j.cover %}
-        <img src="{{ j.cover | relative_url }}" alt="{{ j.title }} — {{ j.place }}" loading="lazy" />
-      {% else %}
-        <div class="jr-ph"><span>{{ j.title }}</span><em>{{ j.place }} · {{ j.year }}</em></div>
-      {% endif %}
-      <span class="jr-badge">{{ j.year }}</span>
-      <div class="jr-card-body">
-        <div class="yr">{{ j.place }} · {{ j.year }}</div>
-        <h3>{{ j.title }}</h3>
-        <p>{{ j.summary }}</p>
-        <span class="more">Open the journal →</span>
-      </div>
-    </a>
-    {% endfor %}
-  </div>
-
-  <div class="wrap" style="margin-top:10px">
-    <a class="btn" href="{{ '/journeys/' | relative_url }}">All journeys</a>
-  </div>
-</section>
-
-<!-- ── Thoughts ───────────────────────────────────────── -->
-<section class="sec thoughts" id="thoughts">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="idx">04</span>
-      <h2 class="display">Thoughts</h2>
-      <span class="eyebrow" style="margin-left:auto">Written by me — not by an algorithm</span>
-    </div>
-
-    <div class="thought-grid">
-      {% for note in site.notes limit: 4 %}
-      <a class="thought {{ note.kind }}" href="{{ note.url | relative_url }}">
-        {% if note.image %}
-        <div class="thought-media"><img src="{{ note.image | relative_url }}" alt="{{ note.title }}" loading="lazy" /></div>
-        {% endif %}
-        <span class="k">{{ note.date | date: "%d.%m.%Y" }}</span>
-        <blockquote>{{ note.title }}</blockquote>
-        <span class="by">{{ note.attribution }}</span>
-      </a>
-      {% endfor %}
-    </div>
-
-    <div style="margin-top:26px">
-      <a class="btn" href="{{ '/thoughts/' | relative_url }}">All thoughts</a>
-    </div>
-  </div>
-</section>
-
-<!-- ── Journal ────────────────────────────────────────── -->
-<section class="sec" id="journal">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="idx">03</span>
-      <h2 class="display">Journal</h2>
-      <span class="eyebrow" style="margin-left:auto">Latest entries</span>
-    </div>
-
-    {% for post in site.posts limit: 6 %}
-    <a class="jrow reveal" href="{{ post.url | relative_url }}">
-      <span class="date">{{ post.date | date: "%d.%m.%Y" }}</span>
-      <h3>{{ post.title }}</h3>
-      <span class="tag">{{ post.categories | join: " · " }}</span>
-      <span class="arrow">→</span>
-    </a>
-    {% endfor %}
-
-    <div style="margin-top:30px">
-      <a class="btn" href="{{ '/journal/' | relative_url }}">Read the journal</a>
     </div>
   </div>
 </section>
