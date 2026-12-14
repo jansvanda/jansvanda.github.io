@@ -1,16 +1,19 @@
 ---
 layout: post
-title: "Můj úplně první blog post"
+title: USA day 0 - Můj úplně první blog post
 date: 2025-02-16
-author: "Jan Švanda"
-categories: [Lifestyle]
-tags: [USA]
-slug: first-blog-post
 trip: usa-2025
-lang: cs
+categories:
+  - Lifestyle
+tags:
+  - USA
 cover: /assets/img/journeys/usa-2025.jpg
+standfirst: ''
 redirect_from:
   - /blog/usa-trip-day--1/
+lang: cs
+author: Jan Švanda
+slug: first-blog-post
 ---
 
 Je 16. února 2025 a příprava na dlouho očekáváný USA trip je v plném proudu. 
