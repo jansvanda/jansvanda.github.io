@@ -1,34 +1,30 @@
 ---
-layout: default
+layout: page
 title: "Thoughts"
 permalink: /thoughts/
 eyebrow: "Notes & posters"
 lede: "Things I want to remember, quotes that keep me going, and posters I made for myself. No feed, no algorithm — just my own notes."
 ---
-<section class="sec" style="padding-top:0">
-  <div class="wrap">
-    <div class="thought-grid">
-      {% assign notes = site.notes | sort: "date" | reverse %}
-      {% for note in notes %}
-      <a class="thought {{ note.kind }}" href="{{ note.url | relative_url }}">
-        {% if note.image %}
-        <div class="thought-media"><img src="{{ note.image | relative_url }}" alt="{{ note.title }}" loading="lazy" /></div>
-        {% endif %}
-        <span class="k">{{ note.date | date: "%d.%m.%Y" }}</span>
-        <blockquote>{{ note.title }}</blockquote>
-        {% if note.content != "" %}
-        <p>{{ note.content | strip_html | truncate: 160 }}</p>
-        {% endif %}
-        <span class="by">{{ note.attribution }}</span>
-      </a>
-      {% endfor %}
-    </div>
+<div class="thought-grid">
+  {% assign notes = site.notes | sort: "date" | reverse %}
+  {% for note in notes %}
+  <a class="thought {{ note.kind }}" href="{{ note.url | relative_url }}">
+    {% if note.image %}
+    <div class="thought-media"><img src="{{ note.image | relative_url }}" alt="{{ note.title }}" loading="lazy" /></div>
+    {% endif %}
+    <span class="k">{{ note.date | date: "%d.%m.%Y" }}</span>
+    <blockquote>{{ note.title }}</blockquote>
+    {% if note.content != "" %}
+    <p>{{ note.content | strip_html | truncate: 160 }}</p>
+    {% endif %}
+    <span class="by">{{ note.attribution }}</span>
+  </a>
+  {% endfor %}
+</div>
 
-    <div class="empty-state" style="margin-top:30px">
-      <strong>How to add a thought:</strong> open the content manager at
-      <code>/admin/</code> and pick <em>Thoughts → New note</em> — or create a file in
-      <code>_notes/</code> yourself, for example <code>_notes/2026-06-01-my-note.md</code>.
-      It appears here automatically.
-    </div>
-  </div>
-</section>
+<div class="empty-state" style="margin-top:30px">
+  <strong>How to add a thought:</strong> open the content manager at
+  <code>/admin/</code> and pick <em>Thoughts → New note</em> — or create a file in
+  <code>_notes/</code> yourself, for example <code>_notes/2026-06-01-my-note.md</code>.
+  It appears here automatically.
+</div>
