@@ -409,6 +409,8 @@
 .work-item .role { @include mono; color: var(--muted); }
 .work-item h3 { @include display(1.9); }
 .work-item p { color: var(--muted); margin: 6px 0 0; max-width: 62ch; font-size: .95rem; }
+.work-item .meta { @include mono; color: var(--muted); margin: 12px 0 0; opacity: .75; }
+.work-item .meta + p { margin-top: 12px; }
 .work-item .go { color: var(--muted); transition: color .3s $ease, transform .4s $ease-out; }
 .work-item:hover .go { color: var(--accent); transform: translateX(6px); }
 @media (max-width: 820px) {
