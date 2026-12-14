@@ -2,6 +2,8 @@
 # Rendered into the country list on the homepage and into the 3D globe.
 # iso = ISO 3166-1 numeric code (matches world-atlas countries-50m.json)
 # code = 2-letter code, used for the flag image
+# region = optional sub-national region (e.g. california). The country itself is then
+#          NOT highlighted — the geometry is loaded from assets/data/regions/<region>.geojson.
 
 countries:
   - name: Czech Republic
@@ -24,9 +26,10 @@ countries:
     code: be
     iso: "056"
     note: Work
-  - name: USA
-    code: us
+  - name: California
+    code: ca
     iso: "840"
+    region: california
     note: Travel 2025
   - name: Portugal
     code: pt

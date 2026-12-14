@@ -141,4 +141,5 @@ collections:
               - { label: Name, name: name, widget: string }
               - { label: Code, name: code, widget: string, hint: "Dvouznakový kód pro vlajku, např. us, pt, vn" }
               - { label: ISO, name: iso, widget: string, hint: "Číselný kód ISO 3166-1, např. 203 = Czechia, 643 = Russia" }
+              - { label: Region, name: region, widget: string, required: false, hint: "Jen pro stát v rámci země, např. california. Země se pak nevyhighlightuje celá — geometrie se načte z assets/data/regions/<region>.geojson." }
               - { label: Note, name: note, widget: string, required: false, hint: "Home, Study, Work, Travel…" }

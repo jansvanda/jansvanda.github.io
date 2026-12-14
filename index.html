@@ -458,13 +458,14 @@ description: "Freelancer and digital founder from Dolní Dunajovice — e-commer
     </div>
     <div class="countries-layout">
       <div class="globe-wrap">
-        <div id="countries-globe" class="globe-canvas" data-geo="{{ '/assets/data/countries-50m.json' | relative_url }}" data-libs="{{ '/assets/vendor/' | relative_url }}" aria-label="Rotating 3D globe with the countries I have visited"></div>
+        <div id="countries-globe" class="globe-canvas" data-geo="{{ '/assets/data/countries-50m.json' | relative_url }}" data-regions="{{ '/assets/data/regions/' | relative_url }}" data-libs="{{ '/assets/vendor/' | relative_url }}" aria-label="Rotating 3D globe with the countries I have visited"></div>
         <p class="globe-hint mono" id="globeHint">Drag to rotate · hover a country</p>
       </div>
 
       <div class="flags" id="countryList">
         {% for c in site.data.countries.countries %}
-        <button type="button" class="flag" data-iso="{{ c.iso }}" data-code="{{ c.code }}">
+        {% assign key = c.iso %}{% if c.region %}{% assign key = c.region | prepend: "r-" %}{% endif %}
+        <button type="button" class="flag" data-iso="{{ key }}" data-code="{{ c.code }}">
           <img src="{{ '/assets/img/flags/' | append: c.code | append: '.png' | relative_url }}" alt="" loading="lazy" width="24" height="16" />
           <span class="flag-name">{{ c.name }}</span>
           <span class="flag-note">{{ c.note }}</span>

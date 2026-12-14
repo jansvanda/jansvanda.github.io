@@ -27,9 +27,16 @@
     return s;
   }
 
-  var byIso = {};
+  // Klic polozky: pro cele zeme ISO, pro regiony (napr. kalifornie) "r-<region>".
+  // Region ma vlastni geometrii, takže nesmí kolidovat s ISO mateřské země.
+  function keyOf(c) {
+    if (c && c.region) return "r-" + c.region;
+    return normIso(c && c.iso);
+  }
+
+  var byKey = {};
   entries.forEach(function (c) {
-    byIso[normIso(c.iso)] = c;
+    byKey[keyOf(c)] = c;
   });
 
   // three.js musi byt nacteny PRED globe.gl — jinak se trida glóbu extenduje na stub
@@ -57,7 +64,7 @@
   } catch (e) {}
 
   var globe = null;
-  var featureByIso = {};
+  var featureByKey = {};
   var hoverIso = "";
   var focusIso = "";
   var revealed = false;
@@ -103,6 +110,25 @@
     return urls.reduce(function (chain, url) {
       return chain.catch(function () { return loadJSON(url); });
     }, Promise.reject());
+  }
+
+  // Region (napr. kalifornie) ma vlastni geometrii — cele zeme se nevyhighlightuje.
+  function loadRegions() {
+    var list = entries.filter(function (c) { return c.region; });
+    var base = mount.getAttribute("data-regions") || "";
+    if (!list.length || !base) return Promise.resolve([]);
+    return Promise.all(list.map(function (entry) {
+      return loadJSON(base + entry.region + ".geojson").then(function (geo) {
+        var feat = geo && geo.features && geo.features.length ? geo.features[0] : geo;
+        if (!feat || !feat.geometry) return null;
+        feat.__iso = keyOf(entry);
+        feat.__visited = true;
+        feat.__name = entry.name;
+        feat.__note = entry.note || "";
+        feat.__center = centerOf(feat);
+        return feat;
+      });
+    }));
   }
 
   /* ── barvy ───────────────────────────────────────────── */
@@ -209,7 +235,7 @@
     var iso = hoverIso || focusIso;
     var buttons = listEl.querySelectorAll(".flag");
     for (var i = 0; i < buttons.length; i++) {
-      var on = iso !== "" && normIso(buttons[i].getAttribute("data-iso")) === iso;
+      var on = iso !== "" && buttons[i].getAttribute("data-iso") === iso;
       buttons[i].classList.toggle("is-active", on);
     }
     if (globe) {
@@ -236,10 +262,10 @@
     syncActive();
   }
 
-  function flyTo(iso) {
-    var f = featureByIso[iso];
+  function flyTo(key) {
+    var f = featureByKey[key];
     if (!f || !f.__center || !globe) return;
-    setFocus(iso);
+    setFocus(key);
     globe.pointOfView({ lat: f.__center[1], lng: f.__center[0], altitude: 1.9 }, 1200);
   }
 
@@ -258,23 +284,30 @@
 
   /* ── stavba ──────────────────────────────────────────── */
 
-  function build(topo) {
+  function build(topo, regionFeatures) {
     var features = topojson.feature(topo, topo.objects.countries).features;
 
     features.forEach(function (f) {
       var iso = normIso(f.id);
-      var entry = byIso[iso];
-      f.__iso = iso;
+      var entry = byKey[iso];
+      f.__iso = entry ? iso : "";
       f.__visited = !!entry;
       f.__name = entry ? entry.name : (f.properties && f.properties.name) || iso;
       f.__note = entry ? entry.note || "" : "";
       f.__center = centerOf(f);
-      featureByIso[iso] = f;
+      if (entry) featureByKey[iso] = f;
+    });
+
+    // Regiony (napr. kalifornie) pridame mezi polygony — prekryvaji svou zemi.
+    regionFeatures.forEach(function (feat) {
+      if (!feat) return;
+      features.push(feat);
+      featureByKey[feat.__iso] = feat;
     });
 
     var markers = [];
     entries.forEach(function (c) {
-      var f = featureByIso[normIso(c.iso)];
+      var f = featureByKey[keyOf(c)];
       if (!f || !f.__center) return;
       markers.push({
         lat: f.__center[1],
@@ -338,7 +371,12 @@
       .then(function () { return loadLib("topo"); })
       .then(function () { return loadLib("globe"); })
       .then(function () { return loadGeo(); })
-      .then(build)
+      .then(function (topo) {
+        return loadRegions().then(function (regions) {
+          return { topo: topo, regions: regions };
+        });
+      })
+      .then(function (both) { return build(both.topo, both.regions); })
       .catch(function (err) {
         reveal();
         if (window.console && console.warn) console.warn("[globe]", err);
@@ -351,14 +389,14 @@
   listEl.addEventListener("click", function (ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest(".flag") : null;
     if (!btn) return;
-    var iso = normIso(btn.getAttribute("data-iso"));
-    if (globe) flyTo(iso);
-    else setFocus(iso);
+    var key = btn.getAttribute("data-iso");
+    if (globe) flyTo(key);
+    else setFocus(key);
   });
 
   listEl.addEventListener("mouseover", function (ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest(".flag") : null;
-    if (btn) setHover(normIso(btn.getAttribute("data-iso")));
+    if (btn) setHover(btn.getAttribute("data-iso"));
   });
 
   listEl.addEventListener("mouseleave", function () { setHover(""); });
