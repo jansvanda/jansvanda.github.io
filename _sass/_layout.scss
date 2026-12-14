@@ -141,6 +141,9 @@
 }
 
 // ── Homepage order ─────────────────────────────────────────
+// POZOR: toto určuje VIDITELNÉ pořadí sekcí na homepage.
+// Čísla u nadpisů (00–08) v index.html musí jít ve stejném pořadí —
+// jinak se na stránce čísla přeskakují (např. Journeys 02, pak Work 05).
 .home-page #main { display: flex; flex-direction: column; }
 .home-page #main > .hero { order: 1; }
 .home-page #main > .marquee { order: 2; }
