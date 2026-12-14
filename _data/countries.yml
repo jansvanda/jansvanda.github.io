@@ -47,28 +47,28 @@ countries:
   - name: Croatia
     code: hr
     iso: "191"
-    note: Travel
+    note: ""
   - name: Italy
     code: it
     iso: "380"
-    note: Travel
+    note: ""
   - name: Greece
     code: gr
     iso: "300"
-    note: Travel
+    note: ""
   - name: Sweden
     code: se
     iso: "752"
-    note: Travel
+    note: ""
   - name: Egypt
     code: eg
     iso: "818"
-    note: Travel
+    note: ""
   - name: Malta
     code: mt
     iso: "470"
-    note: Travel
+    note: ""
   - name: Slovakia
     code: sk
     iso: "703"
-    note: Travel
+    note: ""

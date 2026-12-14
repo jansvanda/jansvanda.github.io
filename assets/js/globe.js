@@ -20,9 +20,16 @@
   }
   if (!entries.length) return;
 
+  // ISO kod se v CMS muze ulozit i jako cislo (40 misto "040") — vzdy normalizujeme na 3 cislice.
+  function normIso(v) {
+    var s = v == null ? "" : String(v).trim();
+    while (s.length < 3) s = "0" + s;
+    return s;
+  }
+
   var byIso = {};
   entries.forEach(function (c) {
-    byIso[String(c.iso)] = c;
+    byIso[normIso(c.iso)] = c;
   });
 
   // three.js musi byt nacteny PRED globe.gl — jinak se trida glóbu extenduje na stub
@@ -202,7 +209,7 @@
     var iso = hoverIso || focusIso;
     var buttons = listEl.querySelectorAll(".flag");
     for (var i = 0; i < buttons.length; i++) {
-      var on = iso !== "" && buttons[i].getAttribute("data-iso") === iso;
+      var on = iso !== "" && normIso(buttons[i].getAttribute("data-iso")) === iso;
       buttons[i].classList.toggle("is-active", on);
     }
     if (globe) {
@@ -255,8 +262,7 @@
     var features = topojson.feature(topo, topo.objects.countries).features;
 
     features.forEach(function (f) {
-      var iso = f.id == null ? "" : String(f.id);
-      while (iso.length < 3) iso = "0" + iso;
+      var iso = normIso(f.id);
       var entry = byIso[iso];
       f.__iso = iso;
       f.__visited = !!entry;
@@ -268,7 +274,7 @@
 
     var markers = [];
     entries.forEach(function (c) {
-      var f = featureByIso[String(c.iso)];
+      var f = featureByIso[normIso(c.iso)];
       if (!f || !f.__center) return;
       markers.push({
         lat: f.__center[1],
@@ -345,14 +351,14 @@
   listEl.addEventListener("click", function (ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest(".flag") : null;
     if (!btn) return;
-    var iso = btn.getAttribute("data-iso");
+    var iso = normIso(btn.getAttribute("data-iso"));
     if (globe) flyTo(iso);
     else setFocus(iso);
   });
 
   listEl.addEventListener("mouseover", function (ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest(".flag") : null;
-    if (btn) setHover(btn.getAttribute("data-iso"));
+    if (btn) setHover(normIso(btn.getAttribute("data-iso")));
   });
 
   listEl.addEventListener("mouseleave", function () { setHover(""); });
