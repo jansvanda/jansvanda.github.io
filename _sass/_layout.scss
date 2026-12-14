@@ -309,6 +309,7 @@
   padding: clamp(38px, 6vw, 72px) 0;
 }
 .home-paths-intro { display: grid; grid-template-columns: 42px 1fr; gap: 18px; align-items: start; }
+.home-paths-intro .idx { @include mono; color: var(--accent); }
 .home-paths-intro .display { margin: 10px 0 12px; font-size: clamp(2rem, 4vw, 3.8rem); }
 .home-paths-intro p { color: var(--muted); max-width: 34ch; margin: 0; }
 .home-paths-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
