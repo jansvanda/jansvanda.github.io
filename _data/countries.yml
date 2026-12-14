@@ -1,0 +1,74 @@
+# Single source of truth for the "Personal country list".
+# Rendered into the country list on the homepage and into the 3D globe.
+# iso = ISO 3166-1 numeric code (matches world-atlas countries-50m.json)
+# code = 2-letter code, used for the flag image
+
+countries:
+  - name: Czech Republic
+    code: cz
+    iso: "203"
+    note: Home
+  - name: Austria
+    code: at
+    iso: "040"
+    note: Study
+  - name: Russia
+    code: ru
+    iso: "643"
+    note: Study
+  - name: Germany
+    code: de
+    iso: "276"
+    note: Work
+  - name: Belgium
+    code: be
+    iso: "056"
+    note: Work
+  - name: USA
+    code: us
+    iso: "840"
+    note: Travel 2025
+  - name: Portugal
+    code: pt
+    iso: "620"
+    note: Travel
+  - name: Taiwan
+    code: tw
+    iso: "158"
+    note: Travel 2026
+  - name: Vietnam
+    code: vn
+    iso: "704"
+    note: Travel 2026
+  - name: Singapore
+    code: sg
+    iso: "702"
+    note: Travel 2026
+  - name: Croatia
+    code: hr
+    iso: "191"
+    note: Travel
+  - name: Italy
+    code: it
+    iso: "380"
+    note: Travel
+  - name: Greece
+    code: gr
+    iso: "300"
+    note: Travel
+  - name: Sweden
+    code: se
+    iso: "752"
+    note: Travel
+  - name: Egypt
+    code: eg
+    iso: "818"
+    note: Travel
+  - name: Malta
+    code: mt
+    iso: "470"
+    note: Travel
+  - name: Slovakia
+    code: sk
+    iso: "703"
+    note: Travel

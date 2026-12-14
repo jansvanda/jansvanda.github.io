@@ -399,23 +399,25 @@ description: "Freelancer and digital founder from Dolní Dunajovice — e-commer
       <h2 class="display">Countries</h2>
       <span class="eyebrow" style="margin-left:auto">Personal country list</span>
     </div>
-    <div class="flags">
-      <span class="flag"><img src="https://flagcdn.com/w40/cz.png" alt="Czech Republic" /> Czech Republic · Home</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/at.png" alt="Austria" /> Austria · Study</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/de.png" alt="Germany" /> Germany · Work</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/be.png" alt="Belgium" /> Belgium · Work</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/us.png" alt="USA" /> USA · Travel 2025</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/pt.png" alt="Portugal" /> Portugal · Travel</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/tw.png" alt="Taiwan" /> Taiwan · Travel 2026</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/vn.png" alt="Vietnam" /> Vietnam · Travel 2026</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/sg.png" alt="Singapore" /> Singapore · Travel 2026</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/hr.png" alt="Croatia" /> Croatia</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/it.png" alt="Italy" /> Italy</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/gr.png" alt="Greece" /> Greece</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/se.png" alt="Sweden" /> Sweden</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/eg.png" alt="Egypt" /> Egypt</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/mt.png" alt="Malta" /> Malta</span>
-      <span class="flag"><img src="https://flagcdn.com/w40/sk.png" alt="Slovakia" /> Slovakia</span>
+    <div class="countries-layout">
+      <div class="globe-wrap">
+        <div id="countries-globe" class="globe-canvas" data-geo="{{ '/assets/data/countries-50m.json' | relative_url }}" data-libs="{{ '/assets/vendor/' | relative_url }}" aria-label="Rotating 3D globe with the countries I have visited"></div>
+        <p class="globe-hint mono" id="globeHint">Drag to rotate · hover a country</p>
+      </div>
+
+      <div class="flags" id="countryList">
+        {% for c in site.data.countries.countries %}
+        <button type="button" class="flag" data-iso="{{ c.iso }}" data-code="{{ c.code }}">
+          <img src="{{ '/assets/img/flags/' | append: c.code | append: '.png' | relative_url }}" alt="" loading="lazy" width="24" height="16" />
+          <span class="flag-name">{{ c.name }}</span>
+          <span class="flag-note">{{ c.note }}</span>
+        </button>
+        {% endfor %}
+      </div>
     </div>
+
+    <script type="application/json" id="visited-countries">{{ site.data.countries.countries | jsonify }}</script>
   </div>
 </section>
+
+<script src="{{ '/assets/js/globe.js' | relative_url }}" defer></script>

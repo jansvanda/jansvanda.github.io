@@ -121,3 +121,24 @@ collections:
       - { name: tags, label: "Tagy", widget: list, required: false, default: [] }
       - { name: cover, label: "Úvodní fotka", widget: image, required: false }
       - { name: body, label: "Text", widget: markdown }
+
+  # ── Countries (navštívené země) ────────────────────────
+  # Jeden soubor živí jak seznam na hlavní stránce, tak 3D globus.
+  - name: countries
+    label: Countries
+    label_singular: Country
+    description: "Země, ve kterých jsem byl — glóbus i seznam na hlavní stránce se čtou z toho samého souboru."
+    files:
+      - name: visited
+        label: "Personal country list"
+        file: _data/countries.yml
+        fields:
+          - label: Countries
+            name: countries
+            widget: list
+            min: 1
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Code, name: code, widget: string, hint: "Dvouznakový kód pro vlajku, např. us, pt, vn" }
+              - { label: ISO, name: iso, widget: string, hint: "Číselný kód ISO 3166-1, např. 203 = Czechia, 643 = Russia" }
+              - { label: Note, name: note, widget: string, required: false, hint: "Home, Study, Work, Travel…" }
